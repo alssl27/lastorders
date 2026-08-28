@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a08" />
+    <meta
+      name="description"
+      content="Last Orders — an adults-only team music pub quiz."
+    />
+    <title>Last Orders — Music Pub Quiz</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript">This quiz needs JavaScript enabled to play.</div>
+    </noscript>
+
+    <div class="app-shell">
+      <header class="site-header">
+        <button class="brand" id="home-button" type="button" aria-label="Return to start screen">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">LAST ORDERS</span>
+            <span class="brand-tagline">MUSIC PUB QUIZ</span>
+          </span>
+        </button>
+
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+          <svg class="sound-icon sound-on-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" />
+            <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="sound-icon sound-off-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" />
+            <path d="m17 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span id="sound-label">REACTIONS ON</span>
+        </button>
+      </header>
+
+      <main id="app" tabindex="-1">
+        <!-- Screens are rendered here by app.js. -->
+      </main>
+    </div>
+
+    <div class="speaker-stack speaker-stack-left" aria-hidden="true">
+      <span></span><span></span>
+    </div>
+    <div class="speaker-stack speaker-stack-right" aria-hidden="true">
+      <span></span><span></span>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="questions.js"></script>
+    <script src="quiz-core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
