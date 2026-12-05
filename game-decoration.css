@@ -1,0 +1,118 @@
+/* Printed speaker, record and ink around the edge of the live game. */
+.game-screen.game-reference .game-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.game-screen.game-reference .game-art-speaker {
+  position: absolute;
+  top: 1.9%;
+  left: -0.9%;
+  width: 6.9%;
+  aspect-ratio: 0.39;
+  border: 2px solid #363636;
+  background:
+    repeating-linear-gradient(20deg, #0004 0 1px, transparent 1px 3px),
+    linear-gradient(110deg, #313131, #151515 52%, #292929);
+  box-shadow: inset 0 0 0 3px #060606, 4px 2px 0 #131313;
+  transform: perspective(420px) rotateY(13deg) rotateZ(6deg);
+  opacity: 0.74;
+}
+
+.game-screen.game-reference .game-art-speaker::before,
+.game-screen.game-reference .game-art-speaker::after {
+  position: absolute;
+  left: 11%;
+  width: 77%;
+  aspect-ratio: 1;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: radial-gradient(circle at 54% 44%,
+    #151515 0 12%, #292929 13% 17%, #070707 19% 25%,
+    #414141 27% 33%, #222 36% 45%, #090909 47% 51%,
+    #363636 53% 58%, #111 61% 66%, #202020 68% 73%);
+  box-shadow: 0 1px 0 #5556, inset 0 2px 4px #000;
+  content: "";
+}
+
+.game-screen.game-reference .game-art-speaker::before { top: 7%; }
+.game-screen.game-reference .game-art-speaker::after { top: 52%; }
+
+.game-screen.game-reference .game-art-vinyl {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 19.677%;
+  aspect-ratio: 329 / 237;
+  /* The bottom-left 329 × 237 of the 1672 × 941 reference contains only artwork. */
+  background: url("design/quiz-gameplay-concept.png") left bottom / 508.2067% auto no-repeat;
+}
+
+.game-screen.game-reference .game-art-bolt {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: #bded25;
+}
+
+.game-screen.game-reference .game-art-bolt-green {
+  bottom: 40%;
+  left: 1.2%;
+  width: 3.2%;
+  aspect-ratio: 0.59;
+  clip-path: polygon(46% 3%, 75% 0, 53% 37%, 87% 34%, 5% 100%, 42% 53%, 9% 58%);
+}
+
+.game-screen.game-reference .game-art-bolt-pink {
+  bottom: 33.5%;
+  left: 4%;
+  width: 7.2%;
+  aspect-ratio: 1.08;
+  background: #fe2677;
+  clip-path: polygon(77% 0, 100% 7%, 64% 35%, 76% 45%, 0 100%, 47% 52%, 29% 42%);
+}
+
+.game-screen.game-reference .game-art::after {
+  position: absolute;
+  bottom: 36.3%;
+  left: 10.1%;
+  width: 3.4%;
+  aspect-ratio: 2.4;
+  background: #d0ef27;
+  clip-path: polygon(81% 4%, 100% 10%, 5% 100%);
+  content: "";
+}
+
+.game-screen.game-reference .game-art::before {
+  position: absolute;
+  bottom: -3%;
+  left: 0;
+  width: 20.2%;
+  height: 46%;
+  background:
+    radial-gradient(circle at 26% 23%, #bcee2d 0 1px, transparent 1.8px),
+    radial-gradient(circle at 42% 24%, #ff2176 0 1px, transparent 1.8px),
+    radial-gradient(circle at 30% 32%, #ff2176 0 1.5px, transparent 2.3px),
+    radial-gradient(circle at 58% 29%, #ff2176 0 1.3px, transparent 2px),
+    radial-gradient(circle at 68% 22%, #ff2176 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 76% 40%, #ff2176 0 1px, transparent 1.8px),
+    radial-gradient(circle at 61% 49%, #f81c76 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 87% 51%, #ff2176 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 82% 66%, #ff2176 0 1px, transparent 1.7px),
+    radial-gradient(circle at 74% 75%, #ff2176 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 89%, #dc206d 0 1px, transparent 1.7px),
+    radial-gradient(circle at 19% 30%, #ff2176 0 1px, transparent 1.6px),
+    radial-gradient(circle at 13% 17%, #ff2176 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 88% 74%, #ff217669 0 0.8px, transparent 1.6px) 0 0 / 9px 13px,
+    radial-gradient(circle at 48% 42%, #ff21766c 0 0.9px, transparent 1.6px) 5px 8px / 13px 17px;
+  mask-image: radial-gradient(ellipse at 63% 74%, #000 0 40%, #0009 59%, transparent 76%);
+  content: "";
+}
+
+@media (max-width: 760px) {
+  .game-screen.game-reference .game-art { display: none; }
+}

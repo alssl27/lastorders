@@ -9,9 +9,13 @@
       content="Last Orders — an adults-only team music pub quiz."
     />
     <title>Last Orders — Music Pub Quiz</title>
+    <link rel="preload" href="design/neon-pub-menu.png" as="image" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="neon-menu.css" />
+    <link rel="stylesheet" href="game-reference.css" />
+    <link rel="stylesheet" href="game-decoration.css" />
   </head>
-  <body>
+  <body data-quiz-screen="welcome">
     <noscript>
       <div class="noscript">This quiz needs JavaScript enabled to play.</div>
     </noscript>
@@ -55,8 +59,8 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="questions.js"></script>
+    <script src="questions.js?v=reviewed-bank"></script>
     <script src="quiz-core.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=reviewed-bank"></script>
   </body>
 </html>

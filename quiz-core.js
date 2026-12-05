@@ -51,6 +51,17 @@
     return 100 + safeTime * 5;
   }
 
+  function awardCorrectAnswer(result, recipient) {
+    if (!result || !result.isCorrect || result.timedOut || result.awardedTeamId || !recipient || !recipient.id ||
+        !Number.isSafeInteger(result.points) || result.points < 1) return false;
+
+    result.awardedTeamId = recipient.id;
+    recipient.score += result.points;
+    recipient.correct += 1;
+    recipient.attempts += 1;
+    return true;
+  }
+
   function buildQuizRounds(rounds, questionsPerRound, rng) {
     var random = rng || Math.random;
 
@@ -77,6 +88,54 @@
     });
   }
 
+  function buildRandomQuiz(rounds, totalQuestions, rng) {
+    var random = rng || Math.random;
+    var source = [];
+
+    rounds.forEach(function collectRoundQuestions(round) {
+      round.questions.forEach(function collectQuestion(question) {
+        source.push({
+          round: round,
+          question: question
+        });
+      });
+    });
+
+    var shuffledSource = shuffle(source, random);
+    var selected = rounds.map(function chooseRoundQuestion(round) {
+      return shuffledSource.find(function belongsToRound(item) {
+        return item.round.id === round.id;
+      });
+    });
+
+    shuffledSource.forEach(function fillQuestion(item) {
+      if (selected.length >= totalQuestions || selected.indexOf(item) !== -1) return;
+      selected.push(item);
+    });
+    selected = selected.slice(0, totalQuestions);
+    return rounds.map(function prepareRound(round) {
+      return {
+        id: round.id,
+        name: round.name,
+        shortName: round.shortName || round.name,
+        accent: round.accent,
+        questions: selected
+          .filter(function isRoundQuestion(item) { return item.round.id === round.id; })
+          .map(function prepareQuestion(item) {
+            return {
+              id: item.question.id,
+              question: item.question.question,
+              answer: item.question.answer,
+              fact: item.question.fact,
+              options: shuffle(item.question.options, random)
+            };
+          })
+      };
+    }).filter(function hasQuestions(round) {
+      return round.questions.length > 0;
+    });
+  }
+
   function rankTeams(teams) {
     return teams.slice().sort(function byScoreThenAccuracyThenName(first, second) {
       if (second.score !== first.score) return second.score - first.score;
@@ -99,7 +158,9 @@
     normaliseTeamName: normaliseTeamName,
     validateTeamNames: validateTeamNames,
     calculateScore: calculateScore,
+    awardCorrectAnswer: awardCorrectAnswer,
     buildQuizRounds: buildQuizRounds,
+    buildRandomQuiz: buildRandomQuiz,
     rankTeams: rankTeams,
     getWinners: getWinners
   };

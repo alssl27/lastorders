@@ -5,6 +5,9 @@
   "description": "A dependency-free adults-only music pub quiz.",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "build-database": "node scripts/build-question-database.js",
+    "validate-generated": "node scripts/validate-generated-questions.js",
+    "validate-questions": "node scripts/validate-questions.js",
     "start": "node server.js"
   }
 }

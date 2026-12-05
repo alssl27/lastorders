@@ -1,6 +1,7 @@
 @echo off
 setlocal
 set "QUIZ_FILE=%~dp0index.html"
+set "QUIZ_DIRECTORY=%~dp0"
 
 if not exist "%QUIZ_FILE%" (
   echo.
@@ -9,6 +10,14 @@ if not exist "%QUIZ_FILE%" (
   echo.
   pause
   exit /b 1
+)
+
+if exist "%~dp0data\music-quiz.sqlite" (
+  where node.exe >nul 2>nul
+  if not errorlevel 1 (
+    powershell.exe -NoProfile -NonInteractive -Command "Start-Process -FilePath node.exe -ArgumentList 'server.js','--open' -WorkingDirectory $env:QUIZ_DIRECTORY -WindowStyle Hidden"
+    if not errorlevel 1 exit /b 0
+  )
 )
 
 start "" "%QUIZ_FILE%"

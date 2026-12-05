@@ -22,6 +22,27 @@ test("score awards a base score plus a time bonus", function () {
   assert.equal(QuizCore.calculateScore(-4), 100);
 });
 
+test("a correct answer is credited once to the quizmaster's chosen player", function () {
+  var first = { id: "one", score: 10, correct: 0, attempts: 1 };
+  var selected = { id: "two", score: 50, correct: 1, attempts: 2 };
+  var answer = { isCorrect: true, points: QuizCore.calculateScore(8), awardedTeamId: null };
+
+  assert.equal(QuizCore.awardCorrectAnswer(answer, undefined), false);
+  assert.equal(QuizCore.awardCorrectAnswer(answer, selected), true);
+  assert.equal(QuizCore.awardCorrectAnswer(answer, first), false);
+  assert.equal(QuizCore.awardCorrectAnswer(answer, selected), false);
+  assert.equal(answer.awardedTeamId, selected.id);
+  assert.deepEqual(first, { id: "one", score: 10, correct: 0, attempts: 1 });
+  assert.deepEqual(selected, { id: "two", score: 190, correct: 2, attempts: 3 });
+});
+
+test("wrong answers and timeouts cannot be awarded points", function () {
+  var player = { id: "one", score: 0, correct: 0, attempts: 0 };
+  assert.equal(QuizCore.awardCorrectAnswer({ isCorrect: false, points: 100 }, player), false);
+  assert.equal(QuizCore.awardCorrectAnswer({ isCorrect: true, timedOut: true, points: 100 }, player), false);
+  assert.equal(player.score, 0);
+});
+
 test("shuffle does not mutate its input", function () {
   var source = ["a", "b", "c", "d"];
   var result = QuizCore.shuffle(source, function () { return 0.25; });
@@ -30,10 +51,10 @@ test("shuffle does not mutate its input", function () {
   assert.deepEqual(result.slice().sort(), source.slice().sort());
 });
 
-test("quiz builder randomly selects 35 questions without repeating ids", function () {
-  var quiz = QuizCore.buildQuizRounds(globalThis.QUESTION_ROUNDS, 5, function () { return 0.42; });
+test("quiz builder randomly selects 50 questions per round without repeating ids", function () {
+  var quiz = QuizCore.buildQuizRounds(globalThis.QUESTION_ROUNDS, 50, function () { return 0.42; });
   var ids = quiz.flatMap(function (round) {
-    assert.equal(round.questions.length, 5);
+    assert.equal(round.questions.length, 50);
     return round.questions.map(function (question) {
       assert.equal(question.options.includes(question.answer), true);
       return question.id;
@@ -41,11 +62,11 @@ test("quiz builder randomly selects 35 questions without repeating ids", functio
   });
 
   assert.equal(quiz.length, 7);
-  assert.equal(ids.length, 35);
+  assert.equal(ids.length, 350);
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test("the source bank has 300 unique ids, unique wording and valid answer options", function () {
+test("the source bank has 500 unique ids, unique wording and valid answer options", function () {
   var ids = [];
   var wording = [];
   globalThis.QUESTION_ROUNDS.forEach(function (round) {
@@ -57,7 +78,7 @@ test("the source bank has 300 unique ids, unique wording and valid answer option
       assert.equal(question.options.includes(question.answer), true);
     });
   });
-  assert.equal(ids.length, 300);
+  assert.equal(ids.length, 500);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(new Set(wording).size, wording.length);
 });

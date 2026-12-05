@@ -1,8 +1,25 @@
-(function runQuizApp() {
+(async function runQuizApp() {
   "use strict";
 
   var TIMER_SECONDS = 20;
-  var QUESTIONS_PER_ROUND = 5;
+  var QUESTIONS_PER_ROUND = 50;
+  var QUESTION_HISTORY_KEY = "last-orders-used-question-ids";
+  var EXHAUSTED_MESSAGE = "All questions in this mode have been used. Choose another era with unused questions.";
+  var selectedMode = "random";
+  var database = window.QuizDatabase;
+  var localAnswers;
+  var usedQuestionIds = new Set();
+  var modeLabels = {
+    "60s": "1960s",
+    "70s": "1970s",
+    "80s": "1980s",
+    "90s": "1990s",
+    "2000s": "2000s",
+    now: "2010s–2020s",
+    random: "All eras (random)"
+  };
+  var modeRoundIds = { "60s": "sixties", "70s": "seventies", "80s": "eighties", "90s": "nineties", "2000s": "noughties", now: "now" };
+  var menuArtwork = "design/neon-pub-menu.png";
   var MAX_TEAMS = 10;
 
   var app = document.getElementById("app");
@@ -12,10 +29,43 @@
   var toast = document.getElementById("toast");
 
   var timerInterval = null;
+  var timeoutReveal = null;
   var toastTimer = null;
+  var audioContext = null;
+  var wrongAnswerAudio = null;
+  var wrongAnswerBuzzer = null;
+  var wrongAnswerVoiceTimer = null;
   var teamDraft = ["", ""];
   var state = createEmptyState();
   var muted = readMutedPreference();
+
+  if (!database) {
+    try {
+      window.QUESTION_ROUNDS = await loadLocalBankData("offline-questions.js", "LastOrdersOfflineRounds");
+    } catch (error) {
+      window.QUESTION_ROUNDS = [];
+      showToast("Could not load the question bank. Open the quiz with OPEN QUIZ.cmd to retry.");
+    }
+  }
+
+  function loadLocalBankData(file, exportName) {
+    return new Promise(function load(resolve, reject) {
+      var script = document.createElement("script");
+      script.src = "data/" + file;
+      script.onload = function read() {
+        var data = window[exportName];
+        delete window[exportName];
+        script.remove();
+        if (data) resolve(data);
+        else reject(new Error("Missing data in " + file));
+      };
+      script.onerror = function unableToLoad() {
+        script.remove();
+        reject(new Error("Could not load " + file));
+      };
+      document.head.appendChild(script);
+    });
+  }
 
   function createEmptyState() {
     return {
@@ -26,8 +76,11 @@
       questionIndex: 0,
       turnIndex: 0,
       timeLeft: TIMER_SECONDS,
+      questionDeadline: 0,
       answerLocked: false,
-      answerResult: null
+      answerResult: null,
+      answerPending: false,
+      questionTicket: null
     };
   }
 
@@ -43,6 +96,12 @@
   function icon(name) {
     var icons = {
       arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5a1 1 0 0 1 1.5-.9l14 7.5a1 1 0 0 1 0 1.8l-14 7.5A1 1 0 0 1 5 19.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+      list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
+      settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.2 10 1.8h4l.5 1.4 1 2 2.2.8 2.4-.2 2 3.5-1.6 1.7v2l1.6 1.7-2 3.5-2.4-.2-2.2.9-1 1.9-.5 1.4h-4l-.5-1.4-1-1.9-2.2-.9-2.4.2-2-3.5L3.5 13v-2L2 9.3l2-3.5 2.4.2 2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+      info: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9h3v11m-4 0h8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="4" r="1.5" fill="currentColor"/></svg>',
+      sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"/><path d="M15 8.5a5 5 0 0 1 0 7M18.5 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
       plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
       trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3m2 0-1 13H8L7 7m4 4v5m3-5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       trophy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4c0 3-1.5 5-4 6-2.5-1-4-3-4-6V4Zm4 10v4m-4 2h8M8 6H4v2c0 2 1.3 3.4 3.4 3.8M16 6h4v2c0 2-1.3 3.4-3.4 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -53,42 +112,132 @@
   }
 
   function setScreenMarkup(markup, screenName) {
+    var screenChanged = document.body.dataset.quizScreen !== screenName;
     clearTimer();
     state.screen = screenName;
+    document.body.dataset.quizScreen = screenName;
     app.classList.remove("screen-enter");
     app.innerHTML = markup;
     void app.offsetWidth;
     app.classList.add("screen-enter");
+    if (screenChanged) window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
 
   function renderWelcome() {
+    var eras = Object.keys(modeRoundIds).map(function eraButton(mode) {
+      var available = hasMode(mode);
+      return '<button class="neon-hit neon-era" type="button" data-mode="' + mode +
+        '" aria-label="' + escapeHtml(modeLabels[mode]) + '"' + (available ? '' : ' disabled') + '>' +
+        '<span class="neon-era-disc" aria-hidden="true"></span>' +
+        '<span class="neon-era-label">' + (mode === "now" ? "2010s" : modeLabels[mode]) + '</span>' +
+      '</button>';
+    }).join("");
     setScreenMarkup(
-      '<section class="welcome-screen page-width">' +
-        '<div class="welcome-copy">' +
-          '<p class="section-label">THE PUB IS OPEN. THE MIC IS HOT.</p>' +
-          '<h1>Think you know your <span>music?</span></h1>' +
-          '<p class="welcome-intro">Seven rounds. Thirty-five questions picked at random from a 300-question bank. One glorious team leaves with bragging rights.</p>' +
-          '<button class="primary-button hero-button" id="setup-button" type="button">SET UP YOUR TEAMS ' + icon("arrow") + '</button>' +
-          '<p class="adult-note"><span>18+</span> Contains gloriously rude voice reactions.</p>' +
+      '<section class="neon-menu" aria-labelledby="menu-title">' +
+        '<div class="neon-menu-stage">' +
+          '<div class="neon-menu-picture" aria-hidden="true">' +
+            '<img class="neon-menu-art" src="' + menuArtwork + '" width="1672" height="941" alt="" draggable="false">' +
+          '</div>' +
+          '<h1 class="sr-only" id="menu-title">Pub Music Quiz</h1>' +
+          '<div class="neon-tools" role="group" aria-label="Quiz controls">' +
+            '<button class="neon-hit neon-tool" id="menu-sound" type="button" aria-label="Mute sound" aria-pressed="false">' + icon("sound") + '</button>' +
+            '<button class="neon-hit neon-tool" id="menu-info" type="button" aria-label="How to play" aria-haspopup="dialog">' + icon("info") + '</button>' +
+            '<button class="neon-hit neon-tool" id="menu-gear" type="button" aria-label="Settings" aria-haspopup="dialog">' + icon("settings") + '</button>' +
+          '</div>' +
+          '<nav class="neon-actions" aria-label="Main menu">' +
+            menuButton("setup-button", "play", "Play Quiz") +
+            menuButton("choose-round", "list", "Choose Round") +
+            menuButton("menu-scoreboard", "trophy", "Scoreboard") +
+            menuButton("menu-settings", "settings", "Quiz Settings") +
+          '</nav>' +
+          '<div class="neon-eras" role="group" aria-label="Play an era">' + eras + '</div>' +
         '</div>' +
-        '<div class="welcome-art" aria-hidden="true">' +
-          '<div class="vinyl-record"><div class="vinyl-label"><span>7</span><small>ROUNDS</small></div></div>' +
-          '<div class="poster-card poster-one"><strong>35</strong><span>QUESTIONS</span></div>' +
-          '<div class="poster-card poster-two"><strong>20</strong><span>SECONDS</span></div>' +
-          '<div class="sound-wave">' + Array(13).fill("<i></i>").join("") + '</div>' +
-        '</div>' +
-        '<div class="round-tape" aria-label="Quiz rounds">' +
-          window.QUESTION_ROUNDS.map(function roundName(round) { return '<span>' + escapeHtml(round.name) + '</span>'; }).join('') +
-        '</div>' +
-      '</section>',
+      '</section>' +
+      '<dialog class="neon-dialog" id="menu-dialog" aria-labelledby="menu-dialog-title"></dialog>',
       "welcome"
     );
 
-    document.getElementById("setup-button").addEventListener("click", renderSetup);
+    document.getElementById("setup-button").addEventListener("click", function startSetup() { renderSetup(false); });
+    document.getElementById("choose-round").addEventListener("click", function chooseRound() { showMenuDialog("rounds"); });
+    document.getElementById("menu-scoreboard").addEventListener("click", function scoreboard() { showMenuDialog("scoreboard"); });
+    document.getElementById("menu-settings").addEventListener("click", function settings() { showMenuDialog("settings"); });
+    document.getElementById("menu-gear").addEventListener("click", function settings() { showMenuDialog("settings"); });
+    document.getElementById("menu-info").addEventListener("click", function info() { showMenuDialog("info"); });
+    document.getElementById("menu-sound").addEventListener("click", toggleSound);
+    updateSoundToggle();
+    app.querySelectorAll("[data-mode]").forEach(function bindMode(button) {
+      button.addEventListener("click", function playEra() { openTeamSetup(button.dataset.mode); });
+    });
+  }
+
+  function menuButton(id, iconName, title) {
+    return '<button class="neon-hit neon-action" id="' + id + '" type="button" aria-label="' + title + '"' +
+      (id === "setup-button" ? '' : ' aria-haspopup="dialog"') + '>' +
+      icon(iconName) + '<span>' + title + '</span></button>';
+  }
+
+  function hasMode(mode) {
+    return mode === "random" || window.QUESTION_ROUNDS.some(function availableRound(round) {
+      return round.id === modeRoundIds[mode] && round.questions.length > 0;
+    });
+  }
+
+  function openTeamSetup(mode) {
+    if (!hasMode(mode)) return;
+    selectedMode = mode;
+    renderSetup(false);
+  }
+
+  function showMenuDialog(panel) {
+    var dialog = document.getElementById("menu-dialog");
+    var titles = { rounds: "Choose Round", scoreboard: "Scoreboard", settings: "Quiz Settings", info: "How to play" };
+    var body;
+    if (panel === "rounds") {
+      body = '<div class="neon-round-choices">' +
+        Object.keys(modeLabels).filter(hasMode).map(function roundButton(mode) {
+          return '<button class="secondary-button" type="button" data-round-choice="' + mode + '">' +
+            escapeHtml(modeLabels[mode]) + '</button>';
+        }).join('') + '</div>';
+    } else if (panel === "scoreboard") {
+      var scores = readLastScoreboard();
+      body = scores ? '<p>Latest completed quiz · ' + escapeHtml(scores.mode) + '</p>' +
+        '<ol class="results-leaderboard menu-leaderboard">' + buildLeaderboardRows(scores.teams) + '</ol>' :
+        '<p>Finish a quiz to see your team scores here.</p>';
+    } else if (panel === "settings") {
+      body = '<div class="neon-settings-actions">' +
+        '<button class="secondary-button" id="settings-sound" type="button">' + icon("sound") + '<span></span></button>' +
+        '</div><p>The quiz draws from unused questions in a random order.</p>';
+    } else {
+      body = '<p>Choose an era or play all eras together. Enter the names of at least two players or teams.</p>' +
+        '<p>Select the answer within 20 seconds. If it is correct, the quizmaster clicks the player or team who answered. They earn 100 points plus 5 for every second left.</p>' +
+        '<p class="neon-age-note"><strong>18+</strong> Sound reactions contain strong language. You can mute them any time.</p>';
+    }
+    dialog.dataset.panel = panel;
+    dialog.innerHTML = '<div class="neon-dialog-header"><h2 id="menu-dialog-title">' + titles[panel] + '</h2>' +
+      '<button class="neon-dialog-close" type="button" aria-label="Close" autofocus>' + icon("close") +
+      '</button></div><div class="neon-dialog-content">' + body + '</div>';
+    dialog.querySelector(".neon-dialog-close").addEventListener("click", function close() { dialog.close(); });
+    dialog.querySelectorAll("[data-round-choice]").forEach(function bindRound(button) {
+      button.addEventListener("click", function choose() {
+        dialog.close();
+        openTeamSetup(button.dataset.roundChoice);
+      });
+    });
+    if (panel === "settings") {
+      document.getElementById("settings-sound").addEventListener("click", toggleSound);
+      updateSoundToggle();
+    }
+    dialog.showModal();
   }
 
   function renderSetup(focusLastInput) {
+    var eraModes = Object.keys(modeRoundIds);
+    var eraButtons = eraModes.concat("random").map(function setupEra(mode) {
+      return '<button type="button" data-setup-mode="' + mode + '" aria-pressed="' + (selectedMode === mode) + '"' +
+        (hasMode(mode) ? '' : ' disabled title="This era is available in the database-backed quiz"') + '>' +
+        escapeHtml(mode === "random" ? "All eras" : modeLabels[mode]) + '</button>';
+    }).join("");
     var teamRows = teamDraft.map(function teamRow(name, index) {
       return (
         '<div class="team-entry">' +
@@ -105,8 +254,13 @@
         '<div class="screen-heading">' +
           '<p class="section-label">PICK YOUR PLAYERS</p>' +
           '<h1>Name the teams</h1>' +
-          '<p>Add between 2 and ' + MAX_TEAMS + ' teams. They’ll take turns answering through all seven rounds.</p>' +
+          '<p>Add between 2 and ' + MAX_TEAMS + ' players or teams.</p>' +
         '</div>' +
+        '<section class="setup-era-picker" aria-labelledby="setup-era-heading">' +
+          '<h2 id="setup-era-heading">Choose an era</h2>' +
+          '<div class="setup-era-options" role="group" aria-labelledby="setup-era-heading">' + eraButtons + '</div>' +
+          (eraModes.every(hasMode) ? '' : '<p class="setup-era-note">Open the quiz with OPEN QUIZ.cmd to use all six eras.</p>') +
+        '</section>' +
         '<div class="team-form" id="team-form">' +
           '<div class="form-head"><span>LINE-UP</span><span id="team-count">' + teamDraft.length + ' / ' + MAX_TEAMS + '</span></div>' +
           '<div class="team-entries">' + teamRows + '</div>' +
@@ -137,6 +291,17 @@
 
   function bindSetupEvents() {
     var form = document.getElementById("team-form");
+    var eraButtons = Array.from(app.querySelectorAll("[data-setup-mode]"));
+    eraButtons.forEach(function bindEra(button) {
+      button.addEventListener("click", function switchEra() {
+        if (!hasMode(button.dataset.setupMode)) return;
+        selectedMode = button.dataset.setupMode;
+        eraButtons.forEach(function updateSelection(choice) {
+          choice.setAttribute("aria-pressed", String(choice === button));
+        });
+        showFormError("");
+      });
+    });
 
     form.addEventListener("click", function handleFormClick(event) {
       var removeButton = event.target.closest("[data-remove-team]");
@@ -159,13 +324,14 @@
       renderSetup(true);
     });
 
-    document.getElementById("start-quiz").addEventListener("click", startQuiz);
+    var beginQuiz = withQuestionHistory(startQuiz);
+    document.getElementById("start-quiz").addEventListener("click", beginQuiz);
     document.getElementById("back-welcome").addEventListener("click", renderWelcome);
 
     form.addEventListener("keydown", function startOnEnter(event) {
       if (event.key === "Enter" && event.target.matches(".team-input")) {
         event.preventDefault();
-        startQuiz();
+        beginQuiz();
       }
     });
   }
@@ -188,12 +354,84 @@
       return;
     }
 
+    var rounds = buildSelectedQuiz();
+    if (!rounds.length) {
+      showFormError(EXHAUSTED_MESSAGE);
+      return;
+    }
     state = createEmptyState();
     state.teams = validation.names.map(function makeTeam(name, index) {
       return { id: "team-" + index + "-" + Date.now(), name: name, score: 0, correct: 0, attempts: 0 };
     });
-    state.rounds = window.QuizCore.buildQuizRounds(window.QUESTION_ROUNDS, QUESTIONS_PER_ROUND);
+    state.rounds = rounds;
     renderGame();
+  }
+
+  function buildSelectedQuiz() {
+    var rounds = window.QUESTION_ROUNDS;
+    if (selectedMode !== "random") {
+      rounds = rounds.filter(function isSelectedRound(round) {
+        return round.id === modeRoundIds[selectedMode];
+      });
+    }
+
+    var freshQuestions = filterUnusedRounds(rounds, readUsedQuestionIds());
+    if (selectedMode === "random") freshQuestions = window.QuizCore.shuffle(freshQuestions);
+    return window.QuizCore.buildQuizRounds(freshQuestions, QUESTIONS_PER_ROUND);
+  }
+
+  function filterUnusedRounds(rounds, usedIds) {
+    return rounds.map(function removeUsedQuestions(round) {
+      return Object.assign({}, round, { questions: filterUnusedQuestions(round.questions, usedIds) });
+    }).filter(function hasFreshQuestions(round) { return round.questions.length > 0; });
+  }
+
+  function filterUnusedQuestions(questions, usedIds) {
+    return questions.filter(function isFresh(question) { return !usedIds.has(question.id); });
+  }
+
+  function withQuestionHistory(openQuestion) {
+    return function reserveQuestion() {
+      if (!navigator.locks) {
+        openQuestion();
+        return;
+      }
+
+      // Other tabs may be drawing from the same browser history.
+      var screen = app.firstElementChild;
+      var enteredLock = false;
+      function openOnCurrentScreen() {
+        if (app.firstElementChild === screen) openQuestion();
+      }
+      navigator.locks.request(QUESTION_HISTORY_KEY, function openWithLock() {
+        enteredLock = true;
+        openOnCurrentScreen();
+      }).catch(function handleLockError(error) {
+        if (enteredLock) console.error(error);
+        else openOnCurrentScreen();
+      });
+    };
+  }
+
+  function markQuestionShown(id) {
+    var usedIds = readUsedQuestionIds();
+    if (usedIds.has(id)) return;
+    usedIds.add(id);
+    try {
+      window.localStorage.setItem(QUESTION_HISTORY_KEY, JSON.stringify(Array.from(usedIds)));
+    } catch (error) {
+      // Keep tracking questions in this tab if persistent browser storage is unavailable.
+    }
+  }
+
+  function readUsedQuestionIds() {
+    try {
+      var ids = JSON.parse(window.localStorage.getItem(QUESTION_HISTORY_KEY) || "[]");
+      if (Array.isArray(ids)) ids.forEach(function remember(id) { usedQuestionIds.add(id); });
+    } catch (error) {
+      // Use the history already tracked in this tab.
+    }
+    return usedQuestionIds;
   }
 
   function getCurrentRound() {
@@ -208,68 +446,104 @@
     return state.teams[state.turnIndex % state.teams.length];
   }
 
+  function awaitingScoreRecipient() {
+    return Boolean(state.answerLocked && state.answerResult && state.answerResult.isCorrect && !state.answerResult.awardedTeamId);
+  }
+
+  function displayedTeam() {
+    var awardedTeamId = state.answerResult && state.answerResult.awardedTeamId;
+    return state.teams.find(function isAwarded(team) { return team.id === awardedTeamId; }) || getActiveTeam();
+  }
+
   function renderGame() {
     var round = getCurrentRound();
     var question = getCurrentQuestion();
-    var activeTeam = getActiveTeam();
+    markQuestionShown(question.id);
+    var activeTeam = displayedTeam();
+    var needsRecipient = awaitingScoreRecipient();
     var totalRoundQuestions = round.questions.length;
     var optionLetters = ["A", "B", "C", "D"];
 
     var answers = question.options.map(function answerButton(option, index) {
-      var classes = ["answer-button"];
+      var classes = ["answer-button", "game-cut-button"];
       var isSelected = state.answerResult && state.answerResult.selected === option;
-      var isCorrectAnswer = state.answerLocked && option === question.answer;
+      var isCorrectAnswer = state.answerLocked && option === state.answerResult.answer;
 
       if (state.answerLocked) classes.push("is-locked");
       if (isSelected) classes.push("is-selected");
       if (isCorrectAnswer) classes.push("is-correct");
       if (isSelected && !state.answerResult.isCorrect) classes.push("is-incorrect");
+      if (option.length > 22) classes.push("has-long-label");
+      if (option.length > 33) classes.push("has-extra-long-label");
 
       return (
-        '<button class="' + classes.join(" ") + '" type="button" data-answer-index="' + index + '"' + (state.answerLocked ? ' disabled' : '') + '>' +
-          '<span class="answer-letter">' + optionLetters[index] + '</span>' +
-          '<span class="answer-copy">' + escapeHtml(option) + '</span>' +
+        '<button class="' + classes.join(" ") + '" type="button" data-answer-index="' + index + '"' +
+          (state.answerLocked || (database && !state.questionTicket) ? ' disabled' : '') + '>' +
+          '<span class="game-button-face" aria-hidden="true"></span>' +
+          '<span class="game-answer-label">' +
+            '<span class="answer-letter">' + optionLetters[index] + '<span aria-hidden="true"> · </span></span>' +
+            '<span class="answer-copy">' + escapeHtml(option) + '</span>' +
+          '</span>' +
           '<span class="answer-state" aria-hidden="true"></span>' +
+          (isCorrectAnswer ? '<span class="sr-only">Correct answer</span>' : '') +
+          (isSelected && !state.answerResult.isCorrect ? '<span class="sr-only">Incorrect selection</span>' : '') +
         '</button>'
       );
     }).join("");
 
-    var progress = round.questions.map(function questionDot(_, index) {
-      var dotClass = index < state.questionIndex ? "is-done" : (index === state.questionIndex ? "is-current" : "");
-      return '<span class="' + dotClass + '"></span>';
+    var timerBulbs = Array.from({ length: 18 }, function bulb(_, index) {
+      return '<i style="--bulb-angle:' + (index * 20) + 'deg"></i>';
     }).join("");
-
-    var feedbackMarkup = state.answerLocked ? buildFeedbackMarkup(question) : "";
+    var feedbackMarkup = state.answerLocked ? buildFeedbackMarkup() : "";
+    var titleSize = question.question.length > 91 ? " is-extra-long" : (question.question.length > 60 ? " is-long" : "");
+    var eraSize = round.name.length > 13 ? " is-wide-era" : "";
 
     document.documentElement.style.setProperty("--round-accent", round.accent || "#c8ff19");
     setScreenMarkup(
-      '<section class="game-screen page-width">' +
-        '<div class="game-status">' +
-          '<div class="round-status"><span>ROUND ' + (state.roundIndex + 1) + ' / ' + state.rounds.length + '</span><strong>' + escapeHtml(round.name) + '</strong></div>' +
-          '<div class="question-progress" aria-label="Question ' + (state.questionIndex + 1) + ' of ' + totalRoundQuestions + '"><span>Q' + (state.questionIndex + 1) + ' / ' + totalRoundQuestions + '</span><div>' + progress + '</div></div>' +
-          '<div class="active-team"><span>TEAM TURN</span><strong>' + escapeHtml(activeTeam.name) + '</strong><b>' + activeTeam.score.toLocaleString() + ' PTS</b></div>' +
-        '</div>' +
+      '<section class="game-screen game-reference" aria-label="Last Orders gameplay">' +
+        '<header class="game-reference-bar">' +
+          '<button class="game-wordmark" id="game-home" type="button" aria-label="Return to start screen"><span class="sr-only">Last Orders</span></button>' +
+          '<div class="game-round-badge' + eraSize + '"><span>ROUND ' + (state.roundIndex + 1) + ' / ' + state.rounds.length + '</span>' +
+            '<span class="game-round-dot" aria-hidden="true">•</span><strong>' + escapeHtml(round.name) + '</strong>' +
+          '</div>' +
+          '<div class="game-team-card">' +
+            '<div class="active-team">' +
+              '<div class="game-team-caption"><span>TEAM:</span> <strong title="' + escapeHtml(activeTeam.name) + '">' + escapeHtml(activeTeam.name) + '</strong></div>' +
+              '<div class="game-score"><b>' + activeTeam.score.toLocaleString() + '</b><small>PTS</small></div>' +
+            '</div>' +
+            '<button class="game-sound" id="game-sound" type="button" aria-pressed="false">' + icon("sound") + '<span></span></button>' +
+          '</div>' +
+        '</header>' +
 
         '<div class="game-stage">' +
+          '<div class="game-art" aria-hidden="true"><i class="game-art-speaker"></i><i class="game-art-vinyl"></i>' +
+            '<i class="game-art-bolt game-art-bolt-green"></i><i class="game-art-bolt game-art-bolt-pink"></i></div>' +
           '<aside class="timer-panel">' +
-            '<span class="timer-label">TIME LEFT</span>' +
-            '<div class="timer-ring" id="timer-ring" style="--timer-progress: 1">' +
+            '<div class="timer-ring" id="timer-ring" role="timer" aria-label="' + state.timeLeft + ' seconds remaining" style="--timer-progress:' + (state.timeLeft / TIMER_SECONDS) + '">' +
+              '<span class="game-timer-track" aria-hidden="true"></span>' +
+              '<span class="game-timer-bulbs" aria-hidden="true">' + timerBulbs + '</span>' +
               '<div class="timer-value" id="timer-value">' + state.timeLeft + '</div>' +
-              '<span>SECONDS</span>' +
             '</div>' +
-            '<div class="timer-tip">' + icon("bolt") + '<span>FASTER ANSWERS<br />SCORE MORE</span></div>' +
           '</aside>' +
 
           '<div class="question-panel">' +
-            '<p class="question-category">' + escapeHtml(round.name.toUpperCase()) + ' · QUESTION ' + (state.questionIndex + 1) + '</p>' +
-            '<h1>' + escapeHtml(question.question) + '</h1>' +
+            '<div class="game-question-display' + (feedbackMarkup ? ' has-feedback' : '') + '">' +
+              '<p class="sr-only question-progress">Question ' + (state.questionIndex + 1) + ' of ' + totalRoundQuestions + '</p>' +
+              '<h1 class="game-question-title' + titleSize + '">' + escapeHtml(question.question) + '</h1>' +
+              feedbackMarkup +
+            '</div>' +
             '<div class="answers-grid">' + answers + '</div>' +
-            feedbackMarkup +
           '</div>' +
 
-          '<aside class="scoreboard-panel">' +
-            '<div class="scoreboard-heading"><span>LIVE TABLE</span><small>' + state.teams.length + ' TEAMS</small></div>' +
-            '<ol class="mini-leaderboard">' + buildMiniLeaderboard(activeTeam.id) + '</ol>' +
+          '<aside class="game-sidebar" aria-label="Player scores and next question">' +
+            '<div class="scoreboard-panel' + (needsRecipient ? ' is-awaiting-award' : '') + '">' +
+              (needsRecipient ? '<div class="scoreboard-heading game-award-heading" id="quiz-award-instructions"><span>AWARD +' + state.answerResult.points + ' PTS</span></div>' :
+                '<button class="scoreboard-heading" id="add-points" type="button" aria-label="Add bonus points to the current player or team" title="Add bonus points"><span>TEAM TURN</span>' + icon("arrow") + '</button>') +
+              '<ol class="mini-leaderboard" style="--team-count:' + state.teams.length + '">' + buildMiniLeaderboard(activeTeam.id) + '</ol>' +
+            '</div>' +
+            '<button class="game-next game-cut-button" id="next-question" type="button"' + (state.answerLocked && !needsRecipient ? '' : ' disabled') + '>' +
+              '<span class="game-button-face" aria-hidden="true"></span><span class="game-next-label">' + (state.answerLocked ? getNextButtonLabel() : "NEXT QUESTION") + '</span>' +
+            '</button>' +
           '</aside>' +
         '</div>' +
       '</section>',
@@ -280,51 +554,102 @@
       button.addEventListener("click", submitAnswer);
     });
 
+    document.getElementById("game-home").addEventListener("click", function goHomeFromGame() { homeButton.click(); });
+    document.getElementById("game-sound").addEventListener("click", toggleSound);
+    var addPointsButton = document.getElementById("add-points");
+    if (addPointsButton) addPointsButton.addEventListener("click", addManualPoints);
+    var recipientButtons = app.querySelectorAll("[data-award-team]");
+    recipientButtons.forEach(function bindRecipient(button) {
+      button.addEventListener("click", function creditAnswer() { awardAnswerTo(button.dataset.awardTeam); });
+    });
+    updateSoundToggle();
+
     var nextButton = document.getElementById("next-question");
-    if (nextButton) {
-      nextButton.addEventListener("click", advanceQuestion);
-      window.setTimeout(function focusNext() { nextButton.focus(); }, 50);
+    nextButton.addEventListener("click", withQuestionHistory(advanceQuestion));
+    if (needsRecipient) {
+      recipientButtons[0].focus();
+    } else if (state.answerLocked) {
+      nextButton.focus({ preventScroll: true });
     } else {
-      startTimer();
+      window.scrollTo(0, 0);
+      startCurrentQuestion();
     }
   }
 
   function buildMiniLeaderboard(activeTeamId) {
+    var teamSymbols = ["★", "◉", "▣", "ϟ", "♫", "☆"];
+    var needsRecipient = awaitingScoreRecipient();
     return window.QuizCore.rankTeams(state.teams).map(function leaderboardRow(team, index) {
-      return (
-        '<li class="' + (team.id === activeTeamId ? 'is-active' : '') + '">' +
-          '<span class="rank">' + String(index + 1).padStart(2, "0") + '</span>' +
-          '<span class="team-name">' + escapeHtml(team.name) + '</span>' +
-          '<strong>' + team.score.toLocaleString() + '</strong>' +
-        '</li>'
-      );
+      var isActive = team.id === activeTeamId;
+      var points = team.score.toLocaleString();
+      var row =
+          '<span class="rank" aria-hidden="true">' + (isActive ? teamSymbols[0] : teamSymbols[(index % (teamSymbols.length - 1)) + 1]) + '</span>' +
+          '<span class="team-name" title="' + escapeHtml(team.name) + '">' + escapeHtml(team.name) + '</span>' +
+          '<strong' + (points.length > 4 ? ' class="is-wide-score"' : '') + '>' + points + '</strong>';
+      if (needsRecipient) {
+        row = '<button class="game-award-player" type="button" data-award-team="' + escapeHtml(team.id) +
+          '" aria-label="Award ' + state.answerResult.points + ' points to ' + escapeHtml(team.name) + '">' + row + '</button>';
+      }
+      return '<li' + (isActive ? ' class="is-active" aria-current="true"' : '') + '>' + row + '</li>';
     }).join("");
   }
 
-  function buildFeedbackMarkup(question) {
+  function awardAnswerTo(teamId) {
+    if (!awaitingScoreRecipient()) return;
+    var team = state.teams.find(function matchRecipient(candidate) { return candidate.id === teamId; });
+    if (!window.QuizCore.awardCorrectAnswer(state.answerResult, team)) return;
+    renderGame();
+    announcePoints(team);
+  }
+
+  function addManualPoints() {
+    if (awaitingScoreRecipient()) return;
+    var activeTeam = displayedTeam();
+    var input = window.prompt("How many points should be added to " + activeTeam.name + "?", "50");
+    if (input === null) return;
+
+    var points = Number(input.trim());
+    var maxRemainingScore = state.rounds.length * QUESTIONS_PER_ROUND * window.QuizCore.calculateScore(TIMER_SECONDS);
+    if (!/^\d+$/.test(input.trim()) || points <= 0 || !Number.isSafeInteger(activeTeam.score + points + maxRemainingScore)) {
+      showToast("Enter a valid positive whole number of points");
+      return;
+    }
+
+    activeTeam.score += points;
+    var score = document.querySelector(".active-team b");
+    if (score) score.textContent = activeTeam.score.toLocaleString();
+    var board = app.querySelector(".mini-leaderboard");
+    if (board) board.innerHTML = buildMiniLeaderboard(activeTeam.id);
+    showToast("Added " + points.toLocaleString() + " points to " + activeTeam.name);
+    announcePoints(activeTeam);
+  }
+
+  function buildFeedbackMarkup() {
     var result = state.answerResult;
     var heading;
+    var explanation = result.explanation ? " " + result.explanation : "";
     var detail;
     var className;
 
     if (result.timedOut) {
       heading = "TIME’S UP";
-      detail = "The answer was " + question.answer + ".";
+      detail = "The answer was " + result.answer + ".";
       className = "is-timeout";
     } else if (result.isCorrect) {
-      heading = "CORRECT! +" + result.points + " PTS";
-      detail = question.fact;
+      var recipient = result.awardedTeamId && displayedTeam();
+      heading = recipient ? "+" + result.points + " PTS · " + recipient.name : "CORRECT! +" + result.points + " PTS";
+      detail = recipient ? (result.explanation || "Correct answer: " + result.answer + ".") :
+        "Quizmaster: click the player or team who answered correctly.";
       className = "is-correct";
     } else {
       heading = "NOT THIS TIME";
-      detail = "The answer was " + question.answer + ". " + question.fact;
+      detail = "The answer was " + result.answer + "." + explanation;
       className = "is-wrong";
     }
 
     return (
       '<div class="answer-feedback ' + className + '" role="status" aria-live="polite">' +
         '<div><strong>' + escapeHtml(heading) + '</strong><p>' + escapeHtml(detail) + '</p></div>' +
-        '<button class="primary-button next-button" id="next-question" type="button">' + getNextButtonLabel() + ' ' + icon("arrow") + '</button>' +
       '</div>'
     );
   }
@@ -338,47 +663,277 @@
   }
 
   function submitAnswer(event) {
-    if (state.answerLocked) return;
-
-    var question = getCurrentQuestion();
+    if (!muted && !state.answerLocked && !state.answerPending) prepareAnswerAudio();
     var selectedIndex = Number(event.currentTarget.getAttribute("data-answer-index"));
-    var selected = question.options[selectedIndex];
-    var isCorrect = selected === question.answer;
-    var activeTeam = getActiveTeam();
-    var points = isCorrect ? window.QuizCore.calculateScore(state.timeLeft) : 0;
-
-    clearTimer();
-    state.answerLocked = true;
-    state.answerResult = {
-      selected: selected,
-      isCorrect: isCorrect,
-      timedOut: false,
-      points: points
-    };
-
-    activeTeam.attempts += 1;
-    if (isCorrect) {
-      activeTeam.correct += 1;
-      activeTeam.score += points;
-    }
-
-    renderGame();
-    speakReaction(isCorrect);
+    resolveAnswer(getCurrentQuestion().options[selectedIndex]);
   }
 
-  function startTimer() {
+  async function checkLocalAnswer(question, selected) {
+    localAnswers = localAnswers || loadLocalBankData("offline-answers.js", "LastOrdersOfflineAnswers");
+    var key;
+    try {
+      key = (await localAnswers)[question.id];
+    } catch (error) {
+      localAnswers = null;
+      throw error;
+    }
+    if (!key) throw new Error("Missing answer for " + question.id);
+    return {
+      answer: key.answer, explanation: key.explanation, timedOut: selected === null,
+      isCorrect: selected === key.answer
+    };
+  }
+
+  async function resolveAnswer(selected) {
+    if (state.answerLocked || state.answerPending || (database && !state.questionTicket)) return;
+    var question = getCurrentQuestion();
+    var currentState = state;
+    var timeLeft = state.questionDeadline ? secondsRemaining() : state.timeLeft;
+    if (timeLeft === 0) selected = null;
+    state.timeLeft = timeLeft;
+    state.questionDeadline = 0;
+    state.answerPending = true;
     clearTimer();
-    state.timeLeft = TIMER_SECONDS;
     updateTimerDisplay();
-    var deadline = Date.now() + TIMER_SECONDS * 1000;
+    app.querySelectorAll("[data-answer-index]").forEach(function lockChoice(button) { button.disabled = true; });
+    var result;
+    try {
+      result = database ? await database.post("answer", { token: state.questionTicket, selected: selected }) :
+        await checkLocalAnswer(question, selected);
+    } catch (error) {
+      if (state !== currentState) return;
+      state.answerPending = false;
+      if (selected === null && error.status === 409 && Number.isFinite(error.remainingMs) && error.remainingMs > 0) {
+        // The browser can reach zero just before the server if network delay is uneven.
+        timeoutReveal = window.setTimeout(handleTimeout, error.remainingMs);
+      } else if (database && error.status === 404) {
+        state.questionTicket = null;
+        showQuestionRetry("This question expired. Open it again to retry.", "RETRY QUESTION", startCurrentQuestion);
+      } else {
+        showQuestionRetry("Could not check the answer. Try again to keep your selection.", "RETRY ANSWER", function retryAnswer() {
+          resolveAnswer(selected);
+        });
+      }
+      return;
+    }
+    if (state !== currentState) return;
+    if (Number.isInteger(result.secondsLeft)) state.timeLeft = result.secondsLeft;
+    var points = result.isCorrect ? window.QuizCore.calculateScore(state.timeLeft) : 0;
+    var activeTeam = getActiveTeam();
+    state.answerLocked = true;
+    state.answerResult = {
+      selected: result.timedOut ? null : selected,
+      isCorrect: result.isCorrect,
+      timedOut: result.timedOut,
+      answer: result.answer,
+      explanation: result.explanation,
+      points: points,
+      awardedTeamId: null
+    };
+
+    if (!result.isCorrect) activeTeam.attempts += 1;
+
+    renderGame();
+    if (result.isCorrect) {
+      celebrateCorrectAnswer();
+      speakReaction(true);
+    } else if (!result.timedOut) {
+      playWrongAnswerReaction();
+    }
+  }
+
+  function celebrateCorrectAnswer() {
+    if (muted) return;
+
+    playCorrectBuzzer();
+
+    var explosion = document.createElement("div");
+    explosion.className = "money-explosion";
+    explosion.setAttribute("aria-hidden", "true");
+    explosion.innerHTML = Array(22).fill(0).map(function createNote(_, index) {
+      return '<span class="money-note" style="--angle:' + (index * (360 / 22)) + 'deg;--distance:' + (150 + (index % 4) * 45) + 'px;--delay:' + ((index % 5) * 25) + 'ms">£50</span>';
+    }).join("");
+    document.body.appendChild(explosion);
+    window.setTimeout(function removeExplosion() {
+      explosion.remove();
+    }, 1900);
+  }
+
+  function prepareAnswerAudio() {
+    var AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) return;
+
+    try {
+      if (!audioContext) audioContext = new AudioContextConstructor();
+      if (audioContext.state === "suspended") {
+        audioContext.resume().catch(function reportAudioError(error) {
+          console.warn("Could not resume quiz audio.", error);
+        });
+      }
+    } catch (error) {
+      console.warn("Could not start quiz audio.", error);
+    }
+  }
+
+  function playCorrectBuzzer() {
+    if (!audioContext) return;
+    var now = audioContext.currentTime;
+    var gain = audioContext.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.22, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+    gain.connect(audioContext.destination);
+
+    [523.25, 659.25, 783.99].forEach(function playTone(frequency, index) {
+      var oscillator = audioContext.createOscillator();
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(frequency, now + index * 0.12);
+      oscillator.connect(gain);
+      oscillator.start(now + index * 0.12);
+      oscillator.stop(now + 0.74);
+    });
+  }
+
+  function announcePoints(team) {
+    if (muted) return;
+    stopWrongAnswerReaction();
+    prepareAnswerAudio();
+    if (audioContext) {
+      var now = audioContext.currentTime;
+      [659.25, 987.77].forEach(function playChimeNote(frequency, index) {
+        var start = now + index * 0.08;
+        var oscillator = audioContext.createOscillator();
+        var gain = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.09, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.19);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(start + 0.2);
+        oscillator.onended = function disconnect() { gain.disconnect(); };
+      });
+    }
+    speakQuizLine(team.name + ", you are mint!", 1, 1.12, false);
+  }
+
+  function playWrongAnswerReaction() {
+    if (muted) return;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    var answer = state.answerResult;
+    wrongAnswerAudio.currentTime = 0;
+    wrongAnswerAudio.play().catch(function playFallback() {
+      if (muted || state.screen !== "game" || state.answerResult !== answer) return;
+      var delay = playWrongBuzzer();
+      wrongAnswerVoiceTimer = window.setTimeout(function speakWrongAnswer() {
+        wrongAnswerVoiceTimer = null;
+        if (state.screen === "game" && state.answerResult === answer) speakReaction(false);
+      }, delay);
+    });
+  }
+
+  function playWrongBuzzer() {
+    if (!audioContext) return 0;
+    var now = audioContext.currentTime;
+    var gain = audioContext.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.13, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+    gain.connect(audioContext.destination);
+
+    var oscillator = audioContext.createOscillator();
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(158, now);
+    oscillator.frequency.exponentialRampToValueAtTime(108, now + 0.38);
+    oscillator.connect(gain);
+    oscillator.start(now);
+    oscillator.stop(now + 0.4);
+    wrongAnswerBuzzer = oscillator;
+    oscillator.onended = function done() {
+      if (wrongAnswerBuzzer === oscillator) wrongAnswerBuzzer = null;
+      gain.disconnect();
+    };
+    return 460;
+  }
+
+  function stopWrongAnswerReaction() {
+    if (wrongAnswerAudio) wrongAnswerAudio.pause();
+    if (wrongAnswerBuzzer) {
+      wrongAnswerBuzzer.stop();
+      wrongAnswerBuzzer = null;
+    }
+    window.clearTimeout(wrongAnswerVoiceTimer);
+    wrongAnswerVoiceTimer = null;
+  }
+
+  async function startCurrentQuestion() {
+    if (!wrongAnswerAudio) {
+      wrongAnswerAudio = new Audio("audio/wrong-answer.wav");
+      wrongAnswerAudio.preload = "auto";
+    }
+    var durationMs = TIMER_SECONDS * 1000;
+    if (database) {
+      var currentState = state;
+      var requestedAt = performance.now();
+      try {
+        var ticket = await database.post("question", { id: getCurrentQuestion().id });
+        if (state !== currentState) return;
+        state.questionTicket = ticket.token;
+
+        var roundTrip = performance.now() - requestedAt;
+        var responseDelay = Date.now() - ticket.issuedAt;
+        // If the device clocks disagree, estimate one-way delay from the round trip.
+        if (responseDelay < 0 || responseDelay > roundTrip + 2) responseDelay = roundTrip / 2;
+        durationMs = Math.max(0, ticket.durationMs - responseDelay);
+      } catch (_) {
+        if (state !== currentState) return;
+        showQuestionRetry("Could not open this question. Try again to keep your game.", "RETRY QUESTION", startCurrentQuestion);
+        return;
+      }
+      if (durationMs > 0) {
+        app.querySelectorAll("[data-answer-index]").forEach(function unlockChoice(button) { button.disabled = false; });
+      }
+    }
+    startTimer(durationMs);
+  }
+
+  function showQuestionRetry(message, label, retry) {
+    showToast(message);
+    var button = document.getElementById("next-question");
+    var buttonLabel = button.querySelector(".game-next-label");
+    buttonLabel.textContent = label;
+    button.disabled = false;
+    button.addEventListener("click", function retryOnce() {
+      button.disabled = true;
+      buttonLabel.textContent = "NEXT QUESTION";
+      retry();
+    }, { once: true });
+    button.focus({ preventScroll: true });
+  }
+
+  function secondsRemaining() {
+    return Math.max(0, Math.ceil((state.questionDeadline - performance.now()) / 1000));
+  }
+
+  function startTimer(durationMs) {
+    clearTimer();
+    state.questionDeadline = performance.now() + durationMs;
+    state.timeLeft = secondsRemaining();
+    updateTimerDisplay();
+    if (!state.timeLeft) {
+      handleTimeout();
+      return;
+    }
 
     timerInterval = window.setInterval(function tickTimer() {
-      var secondsRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      if (secondsRemaining !== state.timeLeft) {
-        state.timeLeft = secondsRemaining;
+      var secondsLeft = secondsRemaining();
+      if (secondsLeft !== state.timeLeft) {
+        state.timeLeft = secondsLeft;
         updateTimerDisplay();
       }
-      if (secondsRemaining <= 0) handleTimeout();
+      if (!secondsLeft) handleTimeout();
     }, 200);
   }
 
@@ -394,15 +949,12 @@
   }
 
   function handleTimeout() {
-    if (state.answerLocked) return;
-    clearTimer();
-    state.answerLocked = true;
-    state.answerResult = { selected: null, isCorrect: false, timedOut: true, points: 0 };
-    getActiveTeam().attempts += 1;
-    renderGame();
+    resolveAnswer(null);
   }
 
   function clearTimer() {
+    window.clearTimeout(timeoutReveal);
+    timeoutReveal = null;
     if (timerInterval) {
       window.clearInterval(timerInterval);
       timerInterval = null;
@@ -410,10 +962,18 @@
   }
 
   function advanceQuestion() {
-    if (!state.answerLocked) return;
+    if (!state.answerLocked || awaitingScoreRecipient()) return;
+    stopWrongAnswerReaction();
+
+    var usedIds = readUsedQuestionIds();
+    var round = getCurrentRound();
+    var nextIndex = state.questionIndex + 1;
+    round.questions = round.questions.slice(0, nextIndex)
+      .concat(filterUnusedQuestions(round.questions.slice(nextIndex), usedIds));
+    refreshFutureRounds(usedIds);
 
     state.turnIndex += 1;
-    var atRoundEnd = state.questionIndex >= getCurrentRound().questions.length - 1;
+    var atRoundEnd = nextIndex >= round.questions.length;
     var atQuizEnd = atRoundEnd && state.roundIndex >= state.rounds.length - 1;
 
     if (atQuizEnd) {
@@ -426,15 +986,24 @@
       return;
     }
 
-    state.questionIndex += 1;
+    state.questionIndex = nextIndex;
     resetQuestionState();
     renderGame();
   }
 
+  function refreshFutureRounds(usedIds) {
+    var nextRoundIndex = state.roundIndex + 1;
+    state.rounds = state.rounds.slice(0, nextRoundIndex)
+      .concat(filterUnusedRounds(state.rounds.slice(nextRoundIndex), usedIds));
+  }
+
   function resetQuestionState() {
     state.timeLeft = TIMER_SECONDS;
+    state.questionDeadline = 0;
     state.answerLocked = false;
     state.answerResult = null;
+    state.answerPending = false;
+    state.questionTicket = null;
   }
 
   function buildLeaderboardRows(teams) {
@@ -472,18 +1041,24 @@
       "round-results"
     );
 
-    document.getElementById("continue-round").addEventListener("click", function continueRound() {
+    document.getElementById("continue-round").addEventListener("click", withQuestionHistory(function continueRound() {
+      refreshFutureRounds(readUsedQuestionIds());
+      if (state.roundIndex + 1 >= state.rounds.length) {
+        renderFinalResults();
+        return;
+      }
       state.roundIndex += 1;
       state.questionIndex = 0;
       resetQuestionState();
       renderGame();
-    });
+    }));
   }
 
   function renderFinalResults() {
     var winners = window.QuizCore.getWinners(state.teams);
     var isTie = winners.length > 1;
     var winnerNames = winners.map(function getName(team) { return team.name; }).join(" & ");
+    saveLastScoreboard();
 
     setScreenMarkup(
       '<section class="final-screen narrow-page">' +
@@ -505,7 +1080,7 @@
       "final-results"
     );
 
-    document.getElementById("restart-quiz").addEventListener("click", restartSameTeams);
+    document.getElementById("restart-quiz").addEventListener("click", withQuestionHistory(restartSameTeams));
     document.getElementById("change-teams").addEventListener("click", function changeTeams() {
       teamDraft = state.teams.map(function getName(team) { return team.name; });
       renderSetup(false);
@@ -513,10 +1088,15 @@
   }
 
   function restartSameTeams() {
+    var rounds = buildSelectedQuiz();
+    if (!rounds.length) {
+      showToast(EXHAUSTED_MESSAGE);
+      return;
+    }
     state.teams = state.teams.map(function resetTeam(team) {
       return { id: team.id, name: team.name, score: 0, correct: 0, attempts: 0 };
     });
-    state.rounds = window.QuizCore.buildQuizRounds(window.QUESTION_ROUNDS, QUESTIONS_PER_ROUND);
+    state.rounds = rounds;
     state.roundIndex = 0;
     state.questionIndex = 0;
     state.turnIndex = 0;
@@ -540,17 +1120,62 @@
     }
   }
 
+  function saveLastScoreboard() {
+    try {
+      window.localStorage.setItem("last-orders-last-scores", JSON.stringify({
+        mode: modeLabels[selectedMode], teams: state.teams
+      }));
+    } catch (error) {
+      // Final results still display when storage is unavailable.
+    }
+  }
+
+  function readLastScoreboard() {
+    try {
+      var scores = JSON.parse(window.localStorage.getItem("last-orders-last-scores") || "null");
+      if (scores && typeof scores.mode === "string" && Array.isArray(scores.teams) && scores.teams.length &&
+          scores.teams.every(function validTeam(team) {
+            return team && typeof team.name === "string" && Number.isFinite(team.score) &&
+              Number.isInteger(team.attempts) && Number.isInteger(team.correct);
+          })) return scores;
+    } catch (error) {
+      // An older browser or unavailable storage can show the empty scoreboard.
+    }
+    return null;
+  }
+
   function updateSoundToggle() {
     soundToggle.classList.toggle("is-muted", muted);
     soundToggle.setAttribute("aria-pressed", String(muted));
     soundLabel.textContent = muted ? "REACTIONS MUTED" : "REACTIONS ON";
+    var gameSound = document.getElementById("game-sound");
+    if (gameSound) {
+      gameSound.classList.toggle("is-muted", muted);
+      gameSound.setAttribute("aria-pressed", String(muted));
+      gameSound.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+      gameSound.querySelector("span").textContent = muted ? "SOUND OFF" : "SOUND ON";
+    }
+    var menuSound = document.getElementById("menu-sound");
+    if (menuSound) {
+      menuSound.classList.toggle("is-muted", muted);
+      menuSound.setAttribute("aria-pressed", String(muted));
+      menuSound.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+    }
+    var settingsSound = document.getElementById("settings-sound");
+    if (settingsSound) {
+      settingsSound.setAttribute("aria-pressed", String(muted));
+      settingsSound.querySelector("span").textContent = muted ? "Sound reactions off" : "Sound reactions on";
+    }
   }
 
   function speakReaction(isCorrect) {
+    speakQuizLine(isCorrect ? "What a clever cunt!" : "Thick fuck!", isCorrect ? 1.08 : 0.95, isCorrect ? 1.28 : 1.04);
+  }
+
+  function speakQuizLine(phrase, rate, pitch, interrupt = true) {
     if (muted || !("speechSynthesis" in window)) return;
 
-    window.speechSynthesis.cancel();
-    var phrase = isCorrect ? "What a clever cunt!" : "You thick fuck!";
+    if (interrupt) window.speechSynthesis.cancel();
     var utterance = new SpeechSynthesisUtterance(phrase);
     var voices = window.speechSynthesis.getVoices();
     var preferredVoice = voices.find(function findBritishVoice(voice) {
@@ -561,8 +1186,8 @@
 
     if (preferredVoice) utterance.voice = preferredVoice;
     utterance.volume = 1;
-    utterance.rate = isCorrect ? 1.08 : 0.95;
-    utterance.pitch = isCorrect ? 1.28 : 0.78;
+    utterance.rate = rate;
+    utterance.pitch = pitch;
     window.speechSynthesis.speak(utterance);
   }
 
@@ -575,18 +1200,24 @@
     }, 1800);
   }
 
-  soundToggle.addEventListener("click", function toggleSound() {
+  function toggleSound() {
     muted = !muted;
-    if (muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (muted) {
+      stopWrongAnswerReaction();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
     saveMutedPreference();
     updateSoundToggle();
     showToast(muted ? "Voice reactions muted" : "Voice reactions armed");
-  });
+  }
+
+  soundToggle.addEventListener("click", toggleSound);
 
   homeButton.addEventListener("click", function goHome() {
     if (state.screen === "welcome") return;
     var inProgress = ["game", "round-results"].indexOf(state.screen) !== -1;
     if (inProgress && !window.confirm("Leave this quiz and return to the start screen?")) return;
+    stopWrongAnswerReaction();
     clearTimer();
     state = createEmptyState();
     teamDraft = ["", ""];

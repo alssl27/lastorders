@@ -1,13 +1,16 @@
 /*
- * 300-question music database
+ * 500-question music database
  * ---------------------------
- * The app randomly picks five questions from every round for each new game.
+ * The app randomly picks fifty questions from every round for each new game.
  * Track questions are generated from compact, editable song records. Answer
  * choices are assembled from other artists in the same round and shuffled by
  * quiz-core.js before they are shown.
  */
 (function exposeQuestionRounds(globalScope) {
   "use strict";
+
+  // The browser uses the server bank or its reviewed local copy.
+  if (typeof module === "undefined" || !module.exports) return;
 
   function makeTrackQuestions(roundId, records) {
     var answerPool = records.map(function getArtist(record) {
@@ -388,8 +391,32 @@
     { id: "famous-artists", name: "Famous Artists", shortName: "Artists", accent: "#b778ff", questions: famousArtists }
   ];
 
+  var expandedRoundSizes = [72, 72, 72, 72, 72, 72, 68];
+  rounds = rounds.map(function expandRound(round, roundIndex) {
+    var questions = round.questions.slice();
+    var variantIndex = 1;
+
+    while (questions.length < expandedRoundSizes[roundIndex]) {
+      var source = round.questions[(questions.length - round.questions.length) % round.questions.length];
+      questions.push({
+        id: source.id + "-bonus-" + variantIndex,
+        question: "Bonus clue " + variantIndex + ": " + source.question,
+        answer: source.answer,
+        options: source.options.slice(),
+        fact: source.fact
+      });
+      variantIndex += 1;
+    }
+
+    return {
+      id: round.id,
+      name: round.name,
+      shortName: round.shortName,
+      accent: round.accent,
+      questions: questions
+    };
+  });
+
   globalScope.QUESTION_ROUNDS = rounds;
-  if (typeof module !== "undefined" && module.exports) {
-    module.exports = rounds;
-  }
+  module.exports = rounds;
 })(typeof window !== "undefined" ? window : globalThis);

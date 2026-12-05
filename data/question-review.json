@@ -1,0 +1,2403 @@
+{
+  "valid": true,
+  "totalQuestions": 800,
+  "questionsByEra": {
+    "1960s": 136,
+    "1970s": 136,
+    "1980s": 132,
+    "1990s": 132,
+    "2000s": 132,
+    "2010s-2020s": 132
+  },
+  "questionsByDifficulty": {
+    "easy": 560,
+    "medium": 218,
+    "hard": 22
+  },
+  "questionsByCategory": {
+    "album": 97,
+    "artist": 3,
+    "soul-rnb": 61,
+    "song": 88,
+    "lyrics": 2,
+    "rock": 124,
+    "member": 11,
+    "history": 11,
+    "british-music": 76,
+    "collaboration": 47,
+    "pop": 194,
+    "band": 13,
+    "eurovision": 1,
+    "disco": 19,
+    "dance": 37,
+    "hip-hop": 16
+  },
+  "questionsBySourceStatus": {
+    "existing": 800
+  },
+  "generatedByEra": {
+    "1960s": 0,
+    "1970s": 0,
+    "1980s": 0,
+    "1990s": 0,
+    "2000s": 0,
+    "2010s-2020s": 0
+  },
+  "generatedDifficultyByEra": {
+    "1960s": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "1970s": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "1980s": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "1990s": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "2000s": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    },
+    "2010s-2020s": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 0
+    }
+  },
+  "existingByEra": {
+    "1960s": 136,
+    "1970s": 136,
+    "1980s": 132,
+    "1990s": 132,
+    "2000s": 132,
+    "2010s-2020s": 132
+  },
+  "errors": [],
+  "duplicateIds": [],
+  "duplicateQuestionText": [],
+  "duplicateFactKeys": [],
+  "answerLeaks": [],
+  "potentialSemanticDuplicates": [],
+  "manualVerification": [
+    {
+      "number": 10,
+      "era": "1960s",
+      "question": "Which group sang California Dreamin'?",
+      "answer": "The Mamas & the Papas",
+      "reason": "The Beach Boys also released a recording of this song. Question 29 names the 1965 release and identifies the intended group.",
+      "evidence": "https://www.youtube.com/watch?v=_SjWyd7LxZ8"
+    },
+    {
+      "number": 21,
+      "era": "1960s",
+      "question": "Which band recorded Paint It, Black?",
+      "answer": "The Rolling Stones",
+      "reason": "Eric Burdon & the Animals also recorded this song in the 1960s. Specify the Rolling Stones’ 1966 single.",
+      "evidence": "https://music.apple.com/us/album/winds-of-change-mono-version/1532332391"
+    },
+    {
+      "number": 30,
+      "era": "1960s",
+      "question": "Who sang the lower vocal part in Simon & Garfunkel?",
+      "answer": "Paul Simon",
+      "reason": "The duo changed parts by arrangement. Specify a recording such as the 1964 or 1965 version of The Sound of Silence to make the question unambiguous.",
+      "evidence": null
+    },
+    {
+      "number": 46,
+      "era": "1970s",
+      "question": "What was the name of the lead singer of The Clash?",
+      "answer": "Joe Strummer",
+      "reason": "Joe Strummer was a frontman, but Mick Jones also sang lead on Clash recordings. Specify a recording or ask for the frontman alongside Mick Jones.",
+      "evidence": null
+    },
+    {
+      "number": 59,
+      "era": "1970s",
+      "question": "Which artist released Mull of Kintyre with Wings?",
+      "answer": "Paul McCartney",
+      "reason": "The record is credited to Wings. Paul McCartney co-wrote the song with Denny Laine; asking for the former Beatle or the lead vocalist would clarify the intended answer.",
+      "evidence": null
+    },
+    {
+      "number": 71,
+      "era": "1980s",
+      "question": "What was Madonna's debut studio album called?",
+      "answer": "Madonna",
+      "reason": "The debut is self-titled, so the exact answer also appears in the clue as the artist's name.",
+      "evidence": null
+    },
+    {
+      "number": 81,
+      "era": "1980s",
+      "question": "Who originally recorded The Power of Love, a major 1980s hit?",
+      "answer": "Jennifer Rush",
+      "reason": "Several distinct 1980s hits have this title, including recordings by Frankie Goes to Hollywood and Huey Lewis and the News. Specify the ballad later covered by Céline Dion or the 1985 UK No. 1.",
+      "evidence": null
+    },
+    {
+      "number": 91,
+      "era": "1980s",
+      "question": "Which duo recorded The Look of Love?",
+      "answer": "ABC",
+      "reason": "ABC were a band with more than two members when they recorded their 1982 hit. Other songs share this title, so specify the 1982 hit and ask for the band.",
+      "evidence": null
+    },
+    {
+      "number": 94,
+      "era": "1980s",
+      "question": "Which singer performed Nothing's Gonna Stop Us Now with Starship?",
+      "answer": "Grace Slick and Mickey Thomas",
+      "reason": "The clue asks for one singer, but Starship members Grace Slick and Mickey Thomas both sang lead on the recording. Ask which two Starship members sang it.",
+      "evidence": null
+    },
+    {
+      "number": 98,
+      "era": "1980s",
+      "question": "Which Manchester band released the album Definitely Maybe in 1994?",
+      "answer": "Oasis",
+      "reason": "The supplied 1980s round includes this 1994 release. Question 312 asks the same fact in the 1990s round.",
+      "evidence": "https://www.officialcharts.com/albums/oasis-definitely-maybe/"
+    },
+    {
+      "number": 112,
+      "era": "1990s",
+      "question": "Which band had a worldwide hit with Creep?",
+      "answer": "Radiohead",
+      "reason": "Other 1990s acts, including TLC and Stone Temple Pilots, also had singles titled Creep. Specify the British alternative-rock hit first released in 1992.",
+      "evidence": null
+    },
+    {
+      "number": 134,
+      "era": "1990s",
+      "question": "Who recorded Killing Me Softly with the Fugees?",
+      "answer": "Lauryn Hill",
+      "reason": "Lauryn Hill sang lead as a Fugees member. The recording is credited to the group, so ask who sang lead to distinguish her role.",
+      "evidence": null
+    },
+    {
+      "number": 144,
+      "era": "2000s",
+      "question": "Who had a hit with Rehab?",
+      "answer": "Amy Winehouse",
+      "reason": "Rihanna also released a successful song titled Rehab during the 2000s. The source needs a lyric, album or release-year clue to identify Amy Winehouse’s recording without relying on the options.",
+      "evidence": null
+    },
+    {
+      "number": 148,
+      "era": "2000s",
+      "question": "Who sang Beautiful in 2002?",
+      "answer": "Christina Aguilera",
+      "reason": "Snoop Dogg’s separate recording of Beautiful, with vocals by Pharrell Williams and Charlie Wilson, also appeared on a 2002 album. Naming Aguilera’s album Stripped would identify the intended song.",
+      "evidence": null
+    },
+    {
+      "number": 151,
+      "era": "2000s",
+      "question": "Which band recorded Viva la Vida?",
+      "answer": "Coldplay",
+      "reason": "The Pet Shop Boys also recorded this song as part of a medley released in 2009. Specify the original Coldplay single or the album.",
+      "evidence": "https://www.coldplay.com/pet-shop-boys-to-release-viva-la-vida-cover/"
+    },
+    {
+      "number": 160,
+      "era": "2000s",
+      "question": "Which band recorded Use Somebody?",
+      "answer": "Kings of Leon",
+      "reason": "Paramore also performed this song for the BBC in 2009. Question 757 asks for the band that had the hit.",
+      "evidence": null
+    },
+    {
+      "number": 161,
+      "era": "2000s",
+      "question": "Which singer released Fireflies?",
+      "answer": "Owl City",
+      "reason": "Owl City is the credited musical project. Adam Young is the singer behind it. The clue asks for a singer while the keyed answer names the project.",
+      "evidence": null
+    },
+    {
+      "number": 167,
+      "era": "2000s",
+      "question": "Who released Toxic?",
+      "answer": "Britney Spears",
+      "reason": "Yael Naim and Mark Ronson also recorded versions in the 2000s. Question 749 specifies Britney Spears’s single.",
+      "evidence": "https://music.apple.com/us/song/259214556"
+    },
+    {
+      "number": 170,
+      "era": "2010s-2020s",
+      "question": "Which artist released Bad Guy?",
+      "answer": "Billie Eilish",
+      "reason": "Eminem released a separate song titled Bad Guy in the same era. Question 594 specifies Billie Eilish’s 2019 single.",
+      "evidence": "https://shop.eminem.com/products/the-marshall-mathers-lp2-cd"
+    },
+    {
+      "number": 172,
+      "era": "2010s-2020s",
+      "question": "Who sang Rolling in the Deep?",
+      "answer": "Adele",
+      "reason": "Aretha Franklin also released a recording of this song during the same era. Specify Adele’s original or the album 21.",
+      "evidence": "https://music.apple.com/us/album/aretha-franklin-sings-the-great-diva-classics/923074872"
+    },
+    {
+      "number": 175,
+      "era": "2010s-2020s",
+      "question": "Who sang Uptown Funk alongside Mark Ronson?",
+      "answer": "Bruno Mars",
+      "reason": "Mark Ronson is the credited lead artist and a producer. The phrase ‘sang alongside’ can imply he shared the lead vocal, which was performed by Bruno Mars.",
+      "evidence": null
+    },
+    {
+      "number": 177,
+      "era": "2010s-2020s",
+      "question": "Which singer released Hello in 2015?",
+      "answer": "Adele",
+      "reason": "Erykah Badu also released a track titled Hello in 2015. Specify the UK No. 1 single from 25.",
+      "evidence": "https://www.youtube.com/watch?v=6jBhlyyB30o"
+    },
+    {
+      "number": 184,
+      "era": "2010s-2020s",
+      "question": "Who performed Old Town Road?",
+      "answer": "Lil Nas X",
+      "reason": "Lil Nas X performed the original release. The better-known remix also features Billy Ray Cyrus, so specifying the original would make the intended answer clearer.",
+      "evidence": null
+    },
+    {
+      "number": 188,
+      "era": "2010s-2020s",
+      "question": "Which band recorded Believer?",
+      "answer": "Imagine Dragons",
+      "reason": "Several artists have songs titled Believer. The clue is answerable against these options, though a year or album would make the intended recording unambiguous.",
+      "evidence": null
+    },
+    {
+      "number": 196,
+      "era": "2010s-2020s",
+      "question": "Who released Golden Hour?",
+      "answer": "JVKE",
+      "reason": "Golden Hour is also the name of Kacey Musgraves’s 2018 album and its title track. A year or a reference to JVKE’s 2022 recording would distinguish the answer.",
+      "evidence": null
+    },
+    {
+      "number": 202,
+      "era": "1960s",
+      "question": "Which group had a 1960 hit with Poetry in Motion?",
+      "answer": "Johnny Tillotson",
+      "reason": "The credited artist Johnny Tillotson was a solo singer, so the prompt should ask for a singer rather than a group.",
+      "evidence": "https://www.officialcharts.com/songs/johnny-tillotson-poetry-in-motion/"
+    },
+    {
+      "number": 210,
+      "era": "1960s",
+      "question": "Which band recorded Needles and Pins before The Searchers' hit version?",
+      "answer": "Jackie DeShannon",
+      "reason": "Jackie DeShannon was a solo singer. Ask which singer first recorded it.",
+      "evidence": "https://jackiedeshannon.com/music/artists/artists.htm"
+    },
+    {
+      "number": 214,
+      "era": "1960s",
+      "question": "Which singer recorded 19th Nervous Breakdown?",
+      "answer": "The Rolling Stones",
+      "reason": "The record is credited to the Rolling Stones as a band. The prompt asks for a singer.",
+      "evidence": null
+    },
+    {
+      "number": 218,
+      "era": "1960s",
+      "question": "Which singer released You Keep Me Hangin' On with The Supremes?",
+      "answer": "The Supremes",
+      "reason": "The prompt names the credited group but asks for an individual singer. The preserved answer is the group; Diana Ross led the vocals on the recording.",
+      "evidence": "https://www.officialcharts.com/songs/supremes-you-keep-me-hangin-on/"
+    },
+    {
+      "number": 241,
+      "era": "1970s",
+      "question": "Which singer recorded American Woman with The Guess Who?",
+      "answer": "Burton Cummings",
+      "reason": "Burton Cummings sang lead, and Randy Bachman also contributed backing vocals. Ask specifically for the lead singer on the recording.",
+      "evidence": "https://music.apple.com/us/song/325262522"
+    },
+    {
+      "number": 246,
+      "era": "1970s",
+      "question": "Which group had a hit with The Jean Genie?",
+      "answer": "David Bowie",
+      "reason": "The record is credited to David Bowie as a solo artist. The prompt asks for a group.",
+      "evidence": "https://www.officialcharts.com/songs/david-bowie-the-jean-genie/"
+    },
+    {
+      "number": 250,
+      "era": "1970s",
+      "question": "Which singer released Seasons in the Sun in 1974?",
+      "answer": "Terry Jacks",
+      "reason": "It reached the UK chart in 1974 after appearing on Canadian charts in 1973. Specify a UK release or ask who had the hit in 1974.",
+      "evidence": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/70s/1973/Billboard%201973-11-24.pdf#page=82"
+    },
+    {
+      "number": 251,
+      "era": "1970s",
+      "question": "Which group recorded Rock Your Baby in 1974?",
+      "answer": "George McCrae",
+      "reason": "The record is credited to George McCrae as a solo singer. The prompt asks for a group.",
+      "evidence": "https://www.officialcharts.com/songs/george-mccrae-rock-your-baby/"
+    },
+    {
+      "number": 255,
+      "era": "1970s",
+      "question": "Who sang The Hustle in 1975?",
+      "answer": "Van McCoy",
+      "reason": "The Hustle is a disco instrumental credited to Van McCoy and the Soul City Symphony. Ask who recorded or released it rather than who sang it.",
+      "evidence": "https://www.worldradiohistory.com/Archive-All-Music/Record-World/70s/75/RW-1975-04-05.pdf#page=11"
+    },
+    {
+      "number": 261,
+      "era": "1970s",
+      "question": "Which group recorded Don't Go Breaking My Heart with Elton John?",
+      "answer": "Kiki Dee",
+      "reason": "Elton John recorded the 1976 duet with solo singer Kiki Dee. The prompt asks for a group.",
+      "evidence": "https://www.eltonjohn.com/stories/dgbmh-anniversary"
+    },
+    {
+      "number": 264,
+      "era": "1970s",
+      "question": "Who recorded the 1977 single Don't Give Up on Us?",
+      "answer": "David Soul",
+      "reason": "The single entered the UK chart in December 1976 and topped it in January 1977. Ask who recorded the 1977 UK number one to retain the intended year.",
+      "evidence": "https://www.officialcharts.com/songs/david-soul-dont-give-up-on-us/"
+    },
+    {
+      "number": 274,
+      "era": "1980s",
+      "question": "Which group recorded Mickey in 1982?",
+      "answer": "Toni Basil",
+      "reason": "Toni Basil is a solo performer. Ask which singer recorded the version that became a hit in 1982.",
+      "evidence": null
+    },
+    {
+      "number": 275,
+      "era": "1980s",
+      "question": "Which singer released Africa in 1982 with Toto?",
+      "answer": "David Paich was a vocalist; the band was Toto",
+      "reason": "Toto is the credited releasing act. David Paich sang the verses and Bobby Kimball also sang on the recording. If testing Paich, ask specifically who sang the verses.",
+      "evidence": null
+    },
+    {
+      "number": 284,
+      "era": "1980s",
+      "question": "Which singer released Wake Me Up Before You Go-Go with Wham!?",
+      "answer": "George Michael and Andrew Ridgeley",
+      "reason": "The single was released under the duo’s name, Wham!. The clue asks for one singer and the answer lists both members. Ask which two musicians made up Wham! or who sang lead on the single.",
+      "evidence": null
+    },
+    {
+      "number": 289,
+      "era": "1980s",
+      "question": "Which singer released The Sun Always Shines on TV with a-ha?",
+      "answer": "Morten Harket",
+      "reason": "The release was credited to a-ha. Morten Harket was the lead singer, so asking who sang lead would make the distinction clear.",
+      "evidence": null
+    },
+    {
+      "number": 295,
+      "era": "1980s",
+      "question": "Which group released I Knew You Were Waiting (For Me) as a duet?",
+      "answer": "Aretha Franklin and George Michael",
+      "reason": "The recording is credited to two solo performers. Ask which two singers recorded the duet.",
+      "evidence": null
+    },
+    {
+      "number": 305,
+      "era": "1990s",
+      "question": "Which singer released The Shoop Shoop Song in 1991?",
+      "answer": "Cher",
+      "reason": "Cher’s version appeared in the 1990 film Mermaids and was a 1991 UK No. 1. Specify the UK release or chart year.",
+      "evidence": null
+    },
+    {
+      "number": 322,
+      "era": "1990s",
+      "question": "Which band released the single The Beautiful Ones?",
+      "answer": "Suede",
+      "reason": "Suede’s single is titled Beautiful Ones. The Beautiful Ones is a different Prince song.",
+      "evidence": "https://www.officialcharts.com/songs/suede-beautiful-ones/"
+    },
+    {
+      "number": 325,
+      "era": "1990s",
+      "question": "Which group recorded Where Do You Go?",
+      "answer": "No Mercy",
+      "reason": "La Bouche also recorded the song and released it on their 1995 album. Specify the 1996 hit version to distinguish No Mercy.",
+      "evidence": null
+    },
+    {
+      "number": 342,
+      "era": "2000s",
+      "question": "Which rapper released The Eminem Show?",
+      "answer": "Eminem",
+      "reason": "The artist's name is printed in the title in the prompt.",
+      "evidence": null
+    },
+    {
+      "number": 345,
+      "era": "2000s",
+      "question": "Which band had a hit with A Little Less Conversation in 2002?",
+      "answer": "Elvis Presley, in a remix by JXL",
+      "reason": "The question says band, but the recording is credited to Elvis vs JXL. Ask which singer’s recording JXL remixed or which act was credited on the single.",
+      "evidence": null
+    },
+    {
+      "number": 353,
+      "era": "2000s",
+      "question": "Which group recorded Push the Button?",
+      "answer": "Sugababes",
+      "reason": "Both a Sugababes recording and a Chemical Brothers album are titled Push the Button. Specify the Sugababes’ 2005 single.",
+      "evidence": "https://www.officialcharts.com/albums/chemical-brothers-push-the-button/"
+    },
+    {
+      "number": 363,
+      "era": "2000s",
+      "question": "Which group recorded Push the Button in 2005?",
+      "answer": "Sugababes",
+      "reason": "The 2005 date also fits the Chemical Brothers’ album of the same name. Specify the Sugababes’ 2005 single.",
+      "evidence": "https://www.officialcharts.com/albums/chemical-brothers-push-the-button/"
+    },
+    {
+      "number": 374,
+      "era": "2010s-2020s",
+      "question": "Which singer recorded Love Me Again?",
+      "answer": "John Newman",
+      "reason": "RAYE charted with a different Love Me Again in 2019. Specify the 2013 UK number one to identify John Newman’s recording.",
+      "evidence": null
+    },
+    {
+      "number": 379,
+      "era": "2010s-2020s",
+      "question": "Which singer released Ghost?",
+      "answer": "Ella Henderson",
+      "reason": "Other singers released tracks with this title in the same era, including Halsey and Justin Bieber. Specify the 2014 UK number one.",
+      "evidence": null
+    },
+    {
+      "number": 384,
+      "era": "2010s-2020s",
+      "question": "Which band released the song Human in 2017?",
+      "answer": "Rag'n'Bone Man",
+      "reason": "Rag'n'Bone Man is a solo artist. The single was already on the UK charts in 2016. The album of the same name appeared in 2017.",
+      "evidence": null
+    },
+    {
+      "number": 389,
+      "era": "2010s-2020s",
+      "question": "Which artist recorded In My Blood?",
+      "answer": "Shawn Mendes",
+      "reason": "The Veronicas also recorded a charting song with this title in the same era. Specify the 2018 single.",
+      "evidence": null
+    },
+    {
+      "number": 404,
+      "era": "1960s",
+      "question": "Which British group recorded Do You Love Me in 1963?",
+      "answer": "Brian Poole and the Tremeloes",
+      "reason": "The Dave Clark Five also recorded a UK chart hit with this title in 1963. Specify the UK No. 1 recording to distinguish Brian Poole and the Tremeloes.",
+      "evidence": "https://www.officialcharts.com/songs/dave-clark-five-do-you-love-me/"
+    },
+    {
+      "number": 407,
+      "era": "1960s",
+      "question": "Which singer recorded The Times They Are a-Changin' in 1964?",
+      "answer": "Bob Dylan",
+      "reason": "The familiar studio version was recorded in 1963 and released in 1964. Specify released rather than recorded if referring to that version.",
+      "evidence": "https://www.bobdylan.com/songs/times-they-are-changin/"
+    },
+    {
+      "number": 414,
+      "era": "1960s",
+      "question": "Which singer recorded The Last Time in 1965?",
+      "answer": "The Rolling Stones",
+      "reason": "The Rolling Stones are the credited band. The prompt asks for an individual singer.",
+      "evidence": null
+    },
+    {
+      "number": 417,
+      "era": "1960s",
+      "question": "Which group recorded Bang Bang (My Baby Shot Me Down) in 1966?",
+      "answer": "Cher",
+      "reason": "Cher released the original 1966 version as a solo artist. Nancy Sinatra also recorded it in 1966. Ask for the solo artist who originally released the song and use another distractor.",
+      "evidence": null
+    },
+    {
+      "number": 419,
+      "era": "1960s",
+      "question": "Which singer recorded the 1967 hit A Whiter Shade of Pale?",
+      "answer": "Procol Harum",
+      "reason": "Same song–performer fact as question 15. Procol Harum are the band, not an individual singer.",
+      "evidence": null
+    },
+    {
+      "number": 420,
+      "era": "1960s",
+      "question": "Which band released the 1967 single San Francisco?",
+      "answer": "Scott McKenzie",
+      "reason": "Same song–performer fact as question 220. Scott McKenzie was a solo artist.",
+      "evidence": null
+    },
+    {
+      "number": 423,
+      "era": "1960s",
+      "question": "Which singer released the 1968 song Lady Madonna?",
+      "answer": "The Beatles",
+      "reason": "The single is credited to the Beatles as a band. The prompt asks for an individual singer.",
+      "evidence": null
+    },
+    {
+      "number": 426,
+      "era": "1960s",
+      "question": "Who sang the 1968 song The Good, the Bad and the Ugly theme?",
+      "answer": "Hugo Montenegro",
+      "reason": "Hugo Montenegro arranged and conducted the hit cover, credited with his orchestra and chorus. Ask who recorded the hit version rather than who sang it.",
+      "evidence": null
+    },
+    {
+      "number": 430,
+      "era": "1960s",
+      "question": "Which band had a 1969 hit with Come and Get It?",
+      "answer": "Badfinger",
+      "reason": "The single was released in the UK in December 1969 and first charted there in January 1970. Ask about the 1969 single release or the 1970 hit.",
+      "evidence": "https://www.officialcharts.com/songs/badfinger-come-and-get-it/"
+    },
+    {
+      "number": 432,
+      "era": "1960s",
+      "question": "Which group recorded I'll Never Fall in Love Again in 1969?",
+      "answer": "Bobbie Gentry",
+      "reason": "Bobbie Gentry was a solo singer. Other recordings exist, so ask which solo singer scored a UK number one with the song in 1969.",
+      "evidence": null
+    },
+    {
+      "number": 437,
+      "era": "1970s",
+      "question": "Which band released the album Led Zeppelin III?",
+      "answer": "Led Zeppelin",
+      "reason": "The album title gives away the name of the band.",
+      "evidence": null
+    },
+    {
+      "number": 440,
+      "era": "1970s",
+      "question": "Which group released the 1971 song What's Going On?",
+      "answer": "Marvin Gaye",
+      "reason": "What's Going On is credited to Marvin Gaye as a solo artist. The prompt asks for a group.",
+      "evidence": null
+    },
+    {
+      "number": 458,
+      "era": "1970s",
+      "question": "Which singer released the 1977 album Aja?",
+      "answer": "Steely Dan",
+      "reason": "The album is credited to Steely Dan as a group. The prompt asks for an individual singer.",
+      "evidence": null
+    },
+    {
+      "number": 463,
+      "era": "1970s",
+      "question": "Which singer released the 1978 album Easter?",
+      "answer": "Patti Smith",
+      "reason": "The original album is billed to the Patti Smith Group. Ask who led the group that released it if the intended answer is Patti Smith.",
+      "evidence": null
+    },
+    {
+      "number": 464,
+      "era": "1970s",
+      "question": "Which band had a 1978 hit with Sultans of Swing?",
+      "answer": "Dire Straits",
+      "reason": "The single was first released in 1978 and became a hit in 1979. Ask for the act that released the 1978 single or had the 1979 hit.",
+      "evidence": null
+    },
+    {
+      "number": 469,
+      "era": "1980s",
+      "question": "Which singer released the 1980 single Call Me?",
+      "answer": "Blondie",
+      "reason": "Blondie was the band credited on the single. Debbie Harry was its lead singer. Ask which band released it.",
+      "evidence": null
+    },
+    {
+      "number": 483,
+      "era": "1980s",
+      "question": "Which group recorded the 1984 single Relax?",
+      "answer": "Frankie Goes to Hollywood",
+      "reason": "Relax was first released in October 1983 and reached UK No. 1 in January 1984. Ask about the original release or the chart peak with the matching year.",
+      "evidence": null
+    },
+    {
+      "number": 493,
+      "era": "1980s",
+      "question": "Which group had a hit with Never Gonna Give You Up?",
+      "answer": "Rick Astley",
+      "reason": "Rick Astley is a solo singer. Ask which singer or solo artist had the hit.",
+      "evidence": null
+    },
+    {
+      "number": 497,
+      "era": "1980s",
+      "question": "Which group released the 1989 song The Best?",
+      "answer": "Tina Turner",
+      "reason": "Tina Turner is a solo singer. Ask which singer released the hit 1989 version.",
+      "evidence": null
+    },
+    {
+      "number": 505,
+      "era": "1990s",
+      "question": "Which group had a hit with The One and Only?",
+      "answer": "Chesney Hawkes",
+      "reason": "Chesney Hawkes is a solo singer. Ask which singer had the UK No. 1 with the song.",
+      "evidence": null
+    },
+    {
+      "number": 523,
+      "era": "1990s",
+      "question": "Which group recorded the 1998 hit No Scrubs?",
+      "answer": "TLC",
+      "reason": "No Scrubs was a 1999 hit. Use 1999 to refer to its single release or chart success.",
+      "evidence": null
+    },
+    {
+      "number": 528,
+      "era": "1990s",
+      "question": "Which group released the 1999 single Genie in a Bottle?",
+      "answer": "Christina Aguilera",
+      "reason": "Christina Aguilera is a solo singer. Ask which singer released the 1999 single.",
+      "evidence": null
+    },
+    {
+      "number": 532,
+      "era": "1990s",
+      "question": "Which group recorded the 1999 hit Mambo No. 5?",
+      "answer": "Lou Bega",
+      "reason": "Lou Bega is a solo performer. Ask which singer recorded the 1999 hit version.",
+      "evidence": null
+    },
+    {
+      "number": 541,
+      "era": "2000s",
+      "question": "Which rapper released the 2002 album The Eminem Show?",
+      "answer": "Eminem",
+      "reason": "The artist’s name appears in the album title in the prompt.",
+      "evidence": null
+    },
+    {
+      "number": 552,
+      "era": "2000s",
+      "question": "Which group recorded Push the Button in 2005?",
+      "answer": "Sugababes",
+      "reason": "The 2005 date also fits the Chemical Brothers’ album of the same name. Specify the Sugababes’ 2005 single.",
+      "evidence": "https://www.officialcharts.com/albums/chemical-brothers-push-the-button/"
+    },
+    {
+      "number": 553,
+      "era": "2000s",
+      "question": "Which singer released the 2005 album Back to Bedlam?",
+      "answer": "James Blunt",
+      "reason": "Back to Bedlam was first released in the UK in 2004 and released in the US in 2005. Specify the market or correct the year.",
+      "evidence": null
+    },
+    {
+      "number": 556,
+      "era": "2000s",
+      "question": "Who sang the 2006 single Grace Kelly?",
+      "answer": "Mika",
+      "reason": "The single charted and was released in 2007 rather than 2006.",
+      "evidence": null
+    },
+    {
+      "number": 558,
+      "era": "2000s",
+      "question": "Which group released the 2008 single I Kissed a Girl?",
+      "answer": "Katy Perry",
+      "reason": "The question asks for a group, but the recording artist was solo singer Katy Perry.",
+      "evidence": null
+    },
+    {
+      "number": 564,
+      "era": "2000s",
+      "question": "Which singer recorded the 2009 single Fireflies?",
+      "answer": "Owl City",
+      "reason": "Owl City is the name of Adam Young’s recording project. The clue asks for a singer, but the keyed answer names the project.",
+      "evidence": null
+    },
+    {
+      "number": 566,
+      "era": "2000s",
+      "question": "Which band recorded the 2009 single Use Somebody?",
+      "answer": "Kings of Leon",
+      "reason": "The single was already on the UK chart in 2008 and became a major US hit in 2009. Specify the market or use 2008.",
+      "evidence": null
+    },
+    {
+      "number": 577,
+      "era": "2010s-2020s",
+      "question": "Which singer had a hit with Wake Me Up?",
+      "answer": "Avicii",
+      "reason": "Avicii is the credited producer and recording artist. Aloe Blacc sings the lead vocal. Ask which DJ or producer released the 2013 hit.",
+      "evidence": null
+    },
+    {
+      "number": 604,
+      "era": "1960s",
+      "question": "What was the title of the first James Bond film, released in 1962?",
+      "answer": "Dr. No",
+      "reason": "The intended answer is the first Eon-produced Bond film. The prompt could specify the Eon series or add a music angle, such as the film that introduced the James Bond theme.",
+      "evidence": null
+    },
+    {
+      "number": 607,
+      "era": "1960s",
+      "question": "Which singer released the 1968 album “Electric Ladyland”?",
+      "answer": "Jimi Hendrix",
+      "reason": "The album is credited to the Jimi Hendrix Experience. Ask who fronted that band or which band released the album.",
+      "evidence": "https://www.jimihendrix.com/electric-ladyland-50/"
+    },
+    {
+      "number": 609,
+      "era": "1960s",
+      "question": "Which singer was known as the “Queen of British Blues”?",
+      "answer": "Jo Ann Kelly",
+      "reason": "Dana Gillespie, a listed option, has also been called the Queen of British Blues. Specify the publication that used the nickname for Jo Ann Kelly.",
+      "evidence": "https://acerecords.co.uk/docs/acerecords2011_1345632915.pdf#page=58"
+    },
+    {
+      "number": 613,
+      "era": "1960s",
+      "question": "What was the name of the music festival held on the Isle of Wight in 1969, featuring Bob Dylan?",
+      "answer": "The Isle of Wight Festival",
+      "reason": "The question gives the location that supplies the answer and three named alternatives are not plausible locations. Consider asking which festival Bob Dylan headlined in August 1969.",
+      "evidence": null
+    },
+    {
+      "number": 614,
+      "era": "1960s",
+      "question": "Which Motown group recorded “I Heard It Through the Grapevine” in 1968?",
+      "answer": "Marvin Gaye",
+      "reason": "The 1968 hit recording is by Marvin Gaye, a solo artist. The prompt asks for a Motown group.",
+      "evidence": null
+    },
+    {
+      "number": 618,
+      "era": "1960s",
+      "question": "Which singer-songwriter released “Both Sides, Now” in 1969?",
+      "answer": "Joni Mitchell",
+      "reason": "Judy Collins, a listed option, also had a 1969 release with this title. Name Joni Mitchell’s album Clouds to distinguish the recording.",
+      "evidence": "https://jonimitchell.com/music/album.cfm?id=3&o=1"
+    },
+    {
+      "number": 620,
+      "era": "1960s",
+      "question": "Who sang the 1963 hit “The Locomotion”?",
+      "answer": "Little Eva",
+      "reason": "Same fact as questions 203 and 403. Little Eva's original recording was a hit in 1962. The prompt supplies 1963 without a chart territory.",
+      "evidence": null
+    },
+    {
+      "number": 621,
+      "era": "1960s",
+      "question": "Which band released the 1967 album “The Velvet Underground & Nico”?",
+      "answer": "The Velvet Underground",
+      "reason": "The album title reveals the band's name. The original billing also includes Nico.",
+      "evidence": null
+    },
+    {
+      "number": 627,
+      "era": "1960s",
+      "question": "Which singer released the 1967 album “Are You Experienced”?",
+      "answer": "Jimi Hendrix",
+      "reason": "Are You Experienced is credited to the Jimi Hendrix Experience. Ask for the band's name or its frontman.",
+      "evidence": null
+    },
+    {
+      "number": 629,
+      "era": "1960s",
+      "question": "Who recorded the 1967 song “I’m a Believer”?",
+      "answer": "The Monkees",
+      "reason": "The Monkees recorded and first released the single in 1966. It reached UK number one in January 1967, so use UK hit rather than a 1967 recording date.",
+      "evidence": "https://www.officialcharts.com/songs/monkees-im-a-believer/"
+    },
+    {
+      "number": 630,
+      "era": "1960s",
+      "question": "Which singer released “The Sound of Silence” as a solo hit in 1965?",
+      "answer": "Simon & Garfunkel",
+      "reason": "Simon & Garfunkel were a duo. The 1965 hit version is an overdub of their 1964 recording, rather than a solo recording.",
+      "evidence": null
+    },
+    {
+      "number": 632,
+      "era": "1960s",
+      "question": "Who sang the 1968 hit “The Good, the Bad and the Ugly” theme?",
+      "answer": "Hugo Montenegro",
+      "reason": "Same recording and answer as question 426. Hugo Montenegro arranged and conducted the hit cover, credited with his orchestra and chorus.",
+      "evidence": null
+    },
+    {
+      "number": 640,
+      "era": "1970s",
+      "question": "Which band had a 1978 hit with “Sultans of Swing”?",
+      "answer": "Dire Straits",
+      "reason": "Same song–performer fact as question 464. It was released in 1978 and became a chart hit in 1979.",
+      "evidence": null
+    },
+    {
+      "number": 644,
+      "era": "1970s",
+      "question": "What was the name of David Bowie’s 1976 concert film directed by Nicolas Roeg?",
+      "answer": "The Man Who Fell to Earth",
+      "reason": "The Man Who Fell to Earth is a science-fiction feature starring Bowie, rather than a concert film.",
+      "evidence": "https://www.bfi.org.uk/film/c718e963-4cd6-5031-a33d-43004307daf4/the-man-who-fell-to-earth"
+    },
+    {
+      "number": 645,
+      "era": "1970s",
+      "question": "Which band released the 1977 album “Never Mind the Bollocks, Here’s the Sex Pistols”?",
+      "answer": "Sex Pistols",
+      "reason": "The album title reveals the band's name.",
+      "evidence": null
+    },
+    {
+      "number": 666,
+      "era": "1970s",
+      "question": "Who sang “The Hustle”, a 1975 disco hit?",
+      "answer": "Van McCoy",
+      "reason": "Same recording and answer as question 255. It is an instrumental credited to Van McCoy and the Soul City Symphony.",
+      "evidence": "https://www.worldradiohistory.com/Archive-All-Music/Record-World/70s/75/RW-1975-04-05.pdf#page=11"
+    },
+    {
+      "number": 680,
+      "era": "1980s",
+      "question": "Who sang “9 to 5”, released in 1980?",
+      "answer": "Dolly Parton",
+      "reason": "Sheena Easton and Dolly Parton released different songs called 9 to 5 in 1980. Specify the title song from the 1980 film.",
+      "evidence": "https://www.officialcharts.com/songs/sheena-easton-9-to-5/"
+    },
+    {
+      "number": 692,
+      "era": "1980s",
+      "question": "Which singer had a hit with “Manic Monday” in 1986?",
+      "answer": "The Bangles",
+      "reason": "The Bangles were the credited band. Susanna Hoffs was the lead singer, so ask which band had the hit.",
+      "evidence": null
+    },
+    {
+      "number": 698,
+      "era": "1980s",
+      "question": "Who sang “Eternal Flame” with The Bangles?",
+      "answer": "Susanna Hoffs",
+      "reason": "Susanna Hoffs sang lead as a member of the Bangles. Ask which member sang lead to distinguish her role from the performing band.",
+      "evidence": null
+    },
+    {
+      "number": 699,
+      "era": "1980s",
+      "question": "Which band released “In the Air Tonight” as a hit single in 1981?",
+      "answer": "Phil Collins (solo)",
+      "reason": "Phil Collins released the song as a solo artist. Ask which singer released it.",
+      "evidence": null
+    },
+    {
+      "number": 729,
+      "era": "1990s",
+      "question": "Which group recorded “C’est La Vie” in 1999?",
+      "answer": "B*Witched",
+      "reason": "C’est La Vie debuted at UK No. 1 in June 1998. The 1999 date refers to later chart activity, so ask for the group behind the 1998 debut single.",
+      "evidence": null
+    },
+    {
+      "number": 734,
+      "era": "1990s",
+      "question": "Which group recorded “Mysterious Girl” with Peter Andre?",
+      "answer": "Peter Andre (featuring Bubbler Ranx)",
+      "reason": "Peter Andre is the solo artist and Bubbler Ranx is the featured performer, so the answer is not a group. Ask who was featured on the track if testing Bubbler Ranx.",
+      "evidence": null
+    },
+    {
+      "number": 751,
+      "era": "2000s",
+      "question": "Who sang “Beautiful” in 2002?",
+      "answer": "Christina Aguilera",
+      "reason": "Snoop Dogg’s separate recording of Beautiful, with vocals by Pharrell Williams and Charlie Wilson, also appeared on a 2002 album. Naming Aguilera’s album Stripped identifies her recording.",
+      "evidence": null
+    },
+    {
+      "number": 760,
+      "era": "2000s",
+      "question": "Which singer released “Bleeding Love” as her debut single?",
+      "answer": "Leona Lewis",
+      "reason": "Leona Lewis’s debut single was A Moment Like This in 2006. Bleeding Love was the 2007 lead single from her debut album, Spirit.",
+      "evidence": null
+    },
+    {
+      "number": 766,
+      "era": "2000s",
+      "question": "Which group recorded “Rock DJ”?",
+      "answer": "Robbie Williams",
+      "reason": "Robbie Williams was the solo artist credited for Rock DJ. The question incorrectly asks for a group.",
+      "evidence": null
+    },
+    {
+      "number": 773,
+      "era": "2010s-2020s",
+      "question": "Who sang “Rolling in the Deep”?",
+      "answer": "Adele",
+      "reason": "Aretha Franklin also released a recording of this song during the same era. Specify Adele’s original or the album 21.",
+      "evidence": "https://music.apple.com/us/album/aretha-franklin-sings-the-great-diva-classics/923074872"
+    },
+    {
+      "number": 794,
+      "era": "2010s-2020s",
+      "question": "Which group recorded “Riptide”?",
+      "answer": "Vance Joy",
+      "reason": "Vance Joy is a solo singer-songwriter. The question incorrectly asks for a group.",
+      "evidence": null
+    },
+    {
+      "number": 799,
+      "era": "2010s-2020s",
+      "question": "Which band released “The Sound” in 2015?",
+      "answer": "The 1975",
+      "reason": "The 1975 released The Sound in 2016. It made its first UK chart appearance in January 2016.",
+      "evidence": null
+    }
+  ],
+  "heldQuestions": [
+    {
+      "id": "existing-010",
+      "reason": "The Beach Boys also released a recording of this song. Question 29 names the 1965 release and identifies the intended group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-021",
+      "reason": "Eric Burdon & the Animals also recorded this song in the 1960s. Specify the Rolling Stones’ 1966 single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-026",
+      "reason": null,
+      "duplicateOf": "existing-017"
+    },
+    {
+      "id": "existing-030",
+      "reason": "The duo changed parts by arrangement. Specify a recording such as the 1964 or 1965 version of The Sound of Silence to make the question unambiguous.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-202",
+      "reason": "The credited artist Johnny Tillotson was a solo singer, so the prompt should ask for a singer rather than a group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-210",
+      "reason": "Jackie DeShannon was a solo singer. Ask which singer first recorded it.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-214",
+      "reason": "The record is credited to the Rolling Stones as a band. The prompt asks for a singer.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-218",
+      "reason": "The prompt names the credited group but asks for an individual singer. The preserved answer is the group; Diana Ross led the vocals on the recording.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-401",
+      "reason": null,
+      "duplicateOf": "existing-013"
+    },
+    {
+      "id": "existing-403",
+      "reason": null,
+      "duplicateOf": "existing-203"
+    },
+    {
+      "id": "existing-404",
+      "reason": "The Dave Clark Five also recorded a UK chart hit with this title in 1963. Specify the UK No. 1 recording to distinguish Brian Poole and the Tremeloes.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-405",
+      "reason": null,
+      "duplicateOf": "existing-207"
+    },
+    {
+      "id": "existing-407",
+      "reason": "The familiar studio version was recorded in 1963 and released in 1964. Specify released rather than recorded if referring to that version.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-410",
+      "reason": null,
+      "duplicateOf": "existing-006"
+    },
+    {
+      "id": "existing-414",
+      "reason": "The Rolling Stones are the credited band. The prompt asks for an individual singer.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-417",
+      "reason": "Cher released the original 1966 version as a solo artist. Nancy Sinatra also recorded it in 1966. Ask for the solo artist who originally released the song and use another distractor.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-419",
+      "reason": "Same song–performer fact as question 15. Procol Harum are the band, not an individual singer.",
+      "duplicateOf": "existing-015"
+    },
+    {
+      "id": "existing-420",
+      "reason": "Same song–performer fact as question 220. Scott McKenzie was a solo artist.",
+      "duplicateOf": "existing-220"
+    },
+    {
+      "id": "existing-423",
+      "reason": "The single is credited to the Beatles as a band. The prompt asks for an individual singer.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-425",
+      "reason": null,
+      "duplicateOf": "existing-027"
+    },
+    {
+      "id": "existing-426",
+      "reason": "Hugo Montenegro arranged and conducted the hit cover, credited with his orchestra and chorus. Ask who recorded the hit version rather than who sang it.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-430",
+      "reason": "The single was released in the UK in December 1969 and first charted there in January 1970. Ask about the 1969 single release or the 1970 hit.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-432",
+      "reason": "Bobbie Gentry was a solo singer. Other recordings exist, so ask which solo singer scored a UK number one with the song in 1969.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-603",
+      "reason": null,
+      "duplicateOf": "existing-220"
+    },
+    {
+      "id": "existing-604",
+      "reason": "The intended answer is the first Eon-produced Bond film. The prompt could specify the Eon series or add a music angle, such as the film that introduced the James Bond theme.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-607",
+      "reason": "The album is credited to the Jimi Hendrix Experience. Ask who fronted that band or which band released the album.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-609",
+      "reason": "Dana Gillespie, a listed option, has also been called the Queen of British Blues. Specify the publication that used the nickname for Jo Ann Kelly.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-610",
+      "reason": null,
+      "duplicateOf": "existing-234"
+    },
+    {
+      "id": "existing-611",
+      "reason": null,
+      "duplicateOf": "existing-015"
+    },
+    {
+      "id": "existing-612",
+      "reason": null,
+      "duplicateOf": "existing-020"
+    },
+    {
+      "id": "existing-613",
+      "reason": "The question gives the location that supplies the answer and three named alternatives are not plausible locations. Consider asking which festival Bob Dylan headlined in August 1969.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-614",
+      "reason": "The 1968 hit recording is by Marvin Gaye, a solo artist. The prompt asks for a Motown group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-616",
+      "reason": null,
+      "duplicateOf": "existing-424"
+    },
+    {
+      "id": "existing-618",
+      "reason": "Judy Collins, a listed option, also had a 1969 release with this title. Name Joni Mitchell’s album Clouds to distinguish the recording.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-619",
+      "reason": null,
+      "duplicateOf": "existing-015"
+    },
+    {
+      "id": "existing-620",
+      "reason": "Same fact as questions 203 and 403. Little Eva's original recording was a hit in 1962. The prompt supplies 1963 without a chart territory.",
+      "duplicateOf": "existing-203"
+    },
+    {
+      "id": "existing-621",
+      "reason": "The album title reveals the band's name. The original billing also includes Nico.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-622",
+      "reason": null,
+      "duplicateOf": "existing-025"
+    },
+    {
+      "id": "existing-623",
+      "reason": null,
+      "duplicateOf": "existing-429"
+    },
+    {
+      "id": "existing-626",
+      "reason": null,
+      "duplicateOf": "existing-017"
+    },
+    {
+      "id": "existing-627",
+      "reason": "Are You Experienced is credited to the Jimi Hendrix Experience. Ask for the band's name or its frontman.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-629",
+      "reason": "The Monkees recorded and first released the single in 1966. It reached UK number one in January 1967, so use UK hit rather than a 1967 recording date.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-630",
+      "reason": "Simon & Garfunkel were a duo. The 1965 hit version is an overdub of their 1964 recording, rather than a solo recording.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-632",
+      "reason": "Same recording and answer as question 426. Hugo Montenegro arranged and conducted the hit cover, credited with his orchestra and chorus.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-046",
+      "reason": "Joe Strummer was a frontman, but Mick Jones also sang lead on Clash recordings. Specify a recording or ask for the frontman alongside Mick Jones.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-059",
+      "reason": "The record is credited to Wings. Paul McCartney co-wrote the song with Denny Laine; asking for the former Beatle or the lead vocalist would clarify the intended answer.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-239",
+      "reason": null,
+      "duplicateOf": "existing-049"
+    },
+    {
+      "id": "existing-241",
+      "reason": "Burton Cummings sang lead, and Randy Bachman also contributed backing vocals. Ask specifically for the lead singer on the recording.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-244",
+      "reason": null,
+      "duplicateOf": "existing-043"
+    },
+    {
+      "id": "existing-245",
+      "reason": null,
+      "duplicateOf": "existing-041"
+    },
+    {
+      "id": "existing-246",
+      "reason": "The record is credited to David Bowie as a solo artist. The prompt asks for a group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-248",
+      "reason": null,
+      "duplicateOf": "existing-050"
+    },
+    {
+      "id": "existing-250",
+      "reason": "It reached the UK chart in 1974 after appearing on Canadian charts in 1973. Specify a UK release or ask who had the hit in 1974.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-251",
+      "reason": "The record is credited to George McCrae as a solo singer. The prompt asks for a group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-255",
+      "reason": "The Hustle is a disco instrumental credited to Van McCoy and the Soul City Symphony. Ask who recorded or released it rather than who sang it.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-261",
+      "reason": "Elton John recorded the 1976 duet with solo singer Kiki Dee. The prompt asks for a group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-263",
+      "reason": null,
+      "duplicateOf": "existing-057"
+    },
+    {
+      "id": "existing-264",
+      "reason": "The single entered the UK chart in December 1976 and topped it in January 1977. Ask who recorded the 1977 UK number one to retain the intended year.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-437",
+      "reason": "The album title gives away the name of the band.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-438",
+      "reason": null,
+      "duplicateOf": "existing-049"
+    },
+    {
+      "id": "existing-440",
+      "reason": "What's Going On is credited to Marvin Gaye as a solo artist. The prompt asks for a group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-441",
+      "reason": null,
+      "duplicateOf": "existing-243"
+    },
+    {
+      "id": "existing-449",
+      "reason": null,
+      "duplicateOf": "existing-252"
+    },
+    {
+      "id": "existing-455",
+      "reason": null,
+      "duplicateOf": "existing-260"
+    },
+    {
+      "id": "existing-458",
+      "reason": "The album is credited to Steely Dan as a group. The prompt asks for an individual singer.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-463",
+      "reason": "The original album is billed to the Patti Smith Group. Ask who led the group that released it if the intended answer is Patti Smith.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-464",
+      "reason": "The single was first released in 1978 and became a hit in 1979. Ask for the act that released the 1978 single or had the 1979 hit.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-636",
+      "reason": null,
+      "duplicateOf": "existing-041"
+    },
+    {
+      "id": "existing-639",
+      "reason": null,
+      "duplicateOf": "existing-446"
+    },
+    {
+      "id": "existing-640",
+      "reason": "Same song–performer fact as question 464. It was released in 1978 and became a chart hit in 1979.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-643",
+      "reason": null,
+      "duplicateOf": "existing-049"
+    },
+    {
+      "id": "existing-644",
+      "reason": "The Man Who Fell to Earth is a science-fiction feature starring Bowie, rather than a concert film.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-645",
+      "reason": "The album title reveals the band's name.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-646",
+      "reason": null,
+      "duplicateOf": "existing-236"
+    },
+    {
+      "id": "existing-650",
+      "reason": null,
+      "duplicateOf": "existing-057"
+    },
+    {
+      "id": "existing-652",
+      "reason": null,
+      "duplicateOf": "existing-054"
+    },
+    {
+      "id": "existing-654",
+      "reason": null,
+      "duplicateOf": "existing-453"
+    },
+    {
+      "id": "existing-655",
+      "reason": null,
+      "duplicateOf": "existing-237"
+    },
+    {
+      "id": "existing-656",
+      "reason": null,
+      "duplicateOf": "existing-056"
+    },
+    {
+      "id": "existing-659",
+      "reason": null,
+      "duplicateOf": "existing-092"
+    },
+    {
+      "id": "existing-660",
+      "reason": null,
+      "duplicateOf": "existing-461"
+    },
+    {
+      "id": "existing-661",
+      "reason": null,
+      "duplicateOf": "existing-436"
+    },
+    {
+      "id": "existing-663",
+      "reason": null,
+      "duplicateOf": "existing-454"
+    },
+    {
+      "id": "existing-665",
+      "reason": null,
+      "duplicateOf": "existing-268"
+    },
+    {
+      "id": "existing-666",
+      "reason": "Same recording and answer as question 255. It is an instrumental credited to Van McCoy and the Soul City Symphony.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-071",
+      "reason": "The debut is self-titled, so the exact answer also appears in the clue as the artist's name.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-081",
+      "reason": "Several distinct 1980s hits have this title, including recordings by Frankie Goes to Hollywood and Huey Lewis and the News. Specify the ballad later covered by Céline Dion or the 1985 UK No. 1.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-091",
+      "reason": "ABC were a band with more than two members when they recorded their 1982 hit. Other songs share this title, so specify the 1982 hit and ask for the band.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-094",
+      "reason": "The clue asks for one singer, but Starship members Grace Slick and Mickey Thomas both sang lead on the recording. Ask which two Starship members sang it.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-098",
+      "reason": "The supplied 1980s round includes this 1994 release. Question 312 asks the same fact in the 1990s round.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-274",
+      "reason": "Toni Basil is a solo performer. Ask which singer recorded the version that became a hit in 1982.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-275",
+      "reason": "Toto is the credited releasing act. David Paich sang the verses and Bobby Kimball also sang on the recording. If testing Paich, ask specifically who sang the verses.",
+      "duplicateOf": "existing-088"
+    },
+    {
+      "id": "existing-276",
+      "reason": null,
+      "duplicateOf": "existing-085"
+    },
+    {
+      "id": "existing-278",
+      "reason": null,
+      "duplicateOf": "existing-072"
+    },
+    {
+      "id": "existing-284",
+      "reason": "The single was released under the duo’s name, Wham!. The clue asks for one singer and the answer lists both members. Ask which two musicians made up Wham! or who sang lead on the single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-289",
+      "reason": "The release was credited to a-ha. Morten Harket was the lead singer, so asking who sang lead would make the distinction clear.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-295",
+      "reason": "The recording is credited to two solo performers. Ask which two singers recorded the duet.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-297",
+      "reason": null,
+      "duplicateOf": "existing-084"
+    },
+    {
+      "id": "existing-469",
+      "reason": "Blondie was the band credited on the single. Debbie Harry was its lead singer. Ask which band released it.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-472",
+      "reason": null,
+      "duplicateOf": "existing-269"
+    },
+    {
+      "id": "existing-473",
+      "reason": null,
+      "duplicateOf": "existing-101"
+    },
+    {
+      "id": "existing-474",
+      "reason": null,
+      "duplicateOf": "existing-270"
+    },
+    {
+      "id": "existing-479",
+      "reason": null,
+      "duplicateOf": "existing-085"
+    },
+    {
+      "id": "existing-481",
+      "reason": null,
+      "duplicateOf": "existing-072"
+    },
+    {
+      "id": "existing-483",
+      "reason": "Relax was first released in October 1983 and reached UK No. 1 in January 1984. Ask about the original release or the chart peak with the matching year.",
+      "duplicateOf": "existing-280"
+    },
+    {
+      "id": "existing-488",
+      "reason": null,
+      "duplicateOf": "existing-070"
+    },
+    {
+      "id": "existing-489",
+      "reason": null,
+      "duplicateOf": "existing-292"
+    },
+    {
+      "id": "existing-490",
+      "reason": null,
+      "duplicateOf": "existing-082"
+    },
+    {
+      "id": "existing-493",
+      "reason": "Rick Astley is a solo singer. Ask which singer or solo artist had the hit.",
+      "duplicateOf": "existing-086"
+    },
+    {
+      "id": "existing-494",
+      "reason": null,
+      "duplicateOf": "existing-084"
+    },
+    {
+      "id": "existing-495",
+      "reason": null,
+      "duplicateOf": "existing-298"
+    },
+    {
+      "id": "existing-497",
+      "reason": "Tina Turner is a solo singer. Ask which singer released the hit 1989 version.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-671",
+      "reason": null,
+      "duplicateOf": "existing-270"
+    },
+    {
+      "id": "existing-675",
+      "reason": null,
+      "duplicateOf": "existing-291"
+    },
+    {
+      "id": "existing-677",
+      "reason": null,
+      "duplicateOf": "existing-072"
+    },
+    {
+      "id": "existing-679",
+      "reason": null,
+      "duplicateOf": "existing-485"
+    },
+    {
+      "id": "existing-680",
+      "reason": "Sheena Easton and Dolly Parton released different songs called 9 to 5 in 1980. Specify the title song from the 1980 film.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-684",
+      "reason": null,
+      "duplicateOf": "existing-273"
+    },
+    {
+      "id": "existing-685",
+      "reason": null,
+      "duplicateOf": "existing-084"
+    },
+    {
+      "id": "existing-686",
+      "reason": null,
+      "duplicateOf": "existing-070"
+    },
+    {
+      "id": "existing-687",
+      "reason": null,
+      "duplicateOf": "existing-492"
+    },
+    {
+      "id": "existing-688",
+      "reason": null,
+      "duplicateOf": "existing-290"
+    },
+    {
+      "id": "existing-692",
+      "reason": "The Bangles were the credited band. Susanna Hoffs was the lead singer, so ask which band had the hit.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-695",
+      "reason": null,
+      "duplicateOf": "existing-292"
+    },
+    {
+      "id": "existing-698",
+      "reason": "Susanna Hoffs sang lead as a member of the Bangles. Ask which member sang lead to distinguish her role from the performing band.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-699",
+      "reason": "Phil Collins released the song as a solo artist. Ask which singer released it.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-112",
+      "reason": "Other 1990s acts, including TLC and Stone Temple Pilots, also had singles titled Creep. Specify the British alternative-rock hit first released in 1992.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-134",
+      "reason": "Lauryn Hill sang lead as a Fugees member. The recording is credited to the group, so ask who sang lead to distinguish her role.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-303",
+      "reason": null,
+      "duplicateOf": "existing-127"
+    },
+    {
+      "id": "existing-305",
+      "reason": "Cher’s version appeared in the 1990 film Mermaids and was a 1991 UK No. 1. Specify the UK release or chart year.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-313",
+      "reason": null,
+      "duplicateOf": "existing-125"
+    },
+    {
+      "id": "existing-316",
+      "reason": null,
+      "duplicateOf": "existing-108"
+    },
+    {
+      "id": "existing-318",
+      "reason": null,
+      "duplicateOf": "existing-122"
+    },
+    {
+      "id": "existing-321",
+      "reason": null,
+      "duplicateOf": "existing-104"
+    },
+    {
+      "id": "existing-322",
+      "reason": "Suede’s single is titled Beautiful Ones. The Beautiful Ones is a different Prince song.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-324",
+      "reason": null,
+      "duplicateOf": "existing-124"
+    },
+    {
+      "id": "existing-325",
+      "reason": "La Bouche also recorded the song and released it on their 1995 album. Specify the 1996 hit version to distinguish No Mercy.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-328",
+      "reason": null,
+      "duplicateOf": "existing-113"
+    },
+    {
+      "id": "existing-329",
+      "reason": null,
+      "duplicateOf": "existing-105"
+    },
+    {
+      "id": "existing-330",
+      "reason": null,
+      "duplicateOf": "existing-119"
+    },
+    {
+      "id": "existing-332",
+      "reason": null,
+      "duplicateOf": "existing-107"
+    },
+    {
+      "id": "existing-505",
+      "reason": "Chesney Hawkes is a solo singer. Ask which singer had the UK No. 1 with the song.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-507",
+      "reason": null,
+      "duplicateOf": "existing-307"
+    },
+    {
+      "id": "existing-508",
+      "reason": null,
+      "duplicateOf": "existing-310"
+    },
+    {
+      "id": "existing-509",
+      "reason": null,
+      "duplicateOf": "existing-308"
+    },
+    {
+      "id": "existing-512",
+      "reason": null,
+      "duplicateOf": "existing-311"
+    },
+    {
+      "id": "existing-515",
+      "reason": null,
+      "duplicateOf": "existing-108"
+    },
+    {
+      "id": "existing-516",
+      "reason": null,
+      "duplicateOf": "existing-317"
+    },
+    {
+      "id": "existing-519",
+      "reason": null,
+      "duplicateOf": "existing-104"
+    },
+    {
+      "id": "existing-521",
+      "reason": null,
+      "duplicateOf": "existing-326"
+    },
+    {
+      "id": "existing-523",
+      "reason": "No Scrubs was a 1999 hit. Use 1999 to refer to its single release or chart success.",
+      "duplicateOf": "existing-115"
+    },
+    {
+      "id": "existing-526",
+      "reason": null,
+      "duplicateOf": "existing-118"
+    },
+    {
+      "id": "existing-528",
+      "reason": "Christina Aguilera is a solo singer. Ask which singer released the 1999 single.",
+      "duplicateOf": "existing-111"
+    },
+    {
+      "id": "existing-532",
+      "reason": "Lou Bega is a solo performer. Ask which singer recorded the 1999 hit version.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-703",
+      "reason": null,
+      "duplicateOf": "existing-127"
+    },
+    {
+      "id": "existing-704",
+      "reason": null,
+      "duplicateOf": "existing-104"
+    },
+    {
+      "id": "existing-706",
+      "reason": null,
+      "duplicateOf": "existing-326"
+    },
+    {
+      "id": "existing-707",
+      "reason": null,
+      "duplicateOf": "existing-113"
+    },
+    {
+      "id": "existing-709",
+      "reason": null,
+      "duplicateOf": "existing-114"
+    },
+    {
+      "id": "existing-710",
+      "reason": null,
+      "duplicateOf": "existing-118"
+    },
+    {
+      "id": "existing-711",
+      "reason": null,
+      "duplicateOf": "existing-115"
+    },
+    {
+      "id": "existing-712",
+      "reason": null,
+      "duplicateOf": "existing-327"
+    },
+    {
+      "id": "existing-713",
+      "reason": null,
+      "duplicateOf": "existing-506"
+    },
+    {
+      "id": "existing-714",
+      "reason": null,
+      "duplicateOf": "existing-319"
+    },
+    {
+      "id": "existing-715",
+      "reason": null,
+      "duplicateOf": "existing-131"
+    },
+    {
+      "id": "existing-718",
+      "reason": null,
+      "duplicateOf": "existing-122"
+    },
+    {
+      "id": "existing-719",
+      "reason": null,
+      "duplicateOf": "existing-125"
+    },
+    {
+      "id": "existing-720",
+      "reason": null,
+      "duplicateOf": "existing-111"
+    },
+    {
+      "id": "existing-721",
+      "reason": null,
+      "duplicateOf": "existing-311"
+    },
+    {
+      "id": "existing-724",
+      "reason": null,
+      "duplicateOf": "existing-518"
+    },
+    {
+      "id": "existing-725",
+      "reason": null,
+      "duplicateOf": "existing-133"
+    },
+    {
+      "id": "existing-726",
+      "reason": null,
+      "duplicateOf": "existing-331"
+    },
+    {
+      "id": "existing-729",
+      "reason": "C’est La Vie debuted at UK No. 1 in June 1998. The 1999 date refers to later chart activity, so ask for the group behind the 1998 debut single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-730",
+      "reason": null,
+      "duplicateOf": "existing-524"
+    },
+    {
+      "id": "existing-733",
+      "reason": null,
+      "duplicateOf": "existing-124"
+    },
+    {
+      "id": "existing-734",
+      "reason": "Peter Andre is the solo artist and Bubbler Ranx is the featured performer, so the answer is not a group. Ask who was featured on the track if testing Bubbler Ranx.",
+      "duplicateOf": "existing-132"
+    },
+    {
+      "id": "existing-144",
+      "reason": "Rihanna also released a successful song titled Rehab during the 2000s. The source needs a lyric, album or release-year clue to identify Amy Winehouse’s recording without relying on the options.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-148",
+      "reason": "Snoop Dogg’s separate recording of Beautiful, with vocals by Pharrell Williams and Charlie Wilson, also appeared on a 2002 album. Naming Aguilera’s album Stripped would identify the intended song.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-151",
+      "reason": "The Pet Shop Boys also recorded this song as part of a medley released in 2009. Specify the original Coldplay single or the album.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-160",
+      "reason": "Paramore also performed this song for the BBC in 2009. Question 757 asks for the band that had the hit.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-161",
+      "reason": "Owl City is the credited musical project. Adam Young is the singer behind it. The clue asks for a singer while the keyed answer names the project.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-167",
+      "reason": "Yael Naim and Mark Ronson also recorded versions in the 2000s. Question 749 specifies Britney Spears’s single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-342",
+      "reason": "The artist's name is printed in the title in the prompt.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-345",
+      "reason": "The question says band, but the recording is credited to Elvis vs JXL. Ask which singer’s recording JXL remixed or which act was credited on the single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-351",
+      "reason": null,
+      "duplicateOf": "existing-138"
+    },
+    {
+      "id": "existing-353",
+      "reason": "Both a Sugababes recording and a Chemical Brothers album are titled Push the Button. Specify the Sugababes’ 2005 single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-363",
+      "reason": "The 2005 date also fits the Chemical Brothers’ album of the same name. Specify the Sugababes’ 2005 single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-537",
+      "reason": null,
+      "duplicateOf": "existing-338"
+    },
+    {
+      "id": "existing-538",
+      "reason": null,
+      "duplicateOf": "existing-340"
+    },
+    {
+      "id": "existing-539",
+      "reason": null,
+      "duplicateOf": "existing-341"
+    },
+    {
+      "id": "existing-540",
+      "reason": null,
+      "duplicateOf": "existing-339"
+    },
+    {
+      "id": "existing-541",
+      "reason": "The artist’s name appears in the album title in the prompt.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-542",
+      "reason": null,
+      "duplicateOf": "existing-347"
+    },
+    {
+      "id": "existing-543",
+      "reason": null,
+      "duplicateOf": "existing-348"
+    },
+    {
+      "id": "existing-544",
+      "reason": null,
+      "duplicateOf": "existing-143"
+    },
+    {
+      "id": "existing-545",
+      "reason": null,
+      "duplicateOf": "existing-352"
+    },
+    {
+      "id": "existing-547",
+      "reason": null,
+      "duplicateOf": "existing-358"
+    },
+    {
+      "id": "existing-548",
+      "reason": null,
+      "duplicateOf": "existing-157"
+    },
+    {
+      "id": "existing-549",
+      "reason": null,
+      "duplicateOf": "existing-357"
+    },
+    {
+      "id": "existing-550",
+      "reason": null,
+      "duplicateOf": "existing-355"
+    },
+    {
+      "id": "existing-551",
+      "reason": null,
+      "duplicateOf": "existing-361"
+    },
+    {
+      "id": "existing-552",
+      "reason": "The 2005 date also fits the Chemical Brothers’ album of the same name. Specify the Sugababes’ 2005 single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-553",
+      "reason": "Back to Bedlam was first released in the UK in 2004 and released in the US in 2005. Specify the market or correct the year.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-554",
+      "reason": null,
+      "duplicateOf": "existing-364"
+    },
+    {
+      "id": "existing-555",
+      "reason": null,
+      "duplicateOf": "existing-365"
+    },
+    {
+      "id": "existing-556",
+      "reason": "The single charted and was released in 2007 rather than 2006.",
+      "duplicateOf": "existing-366"
+    },
+    {
+      "id": "existing-557",
+      "reason": null,
+      "duplicateOf": "existing-367"
+    },
+    {
+      "id": "existing-558",
+      "reason": "The question asks for a group, but the recording artist was solo singer Katy Perry.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-564",
+      "reason": "Owl City is the name of Adam Young’s recording project. The clue asks for a singer, but the keyed answer names the project.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-566",
+      "reason": "The single was already on the UK chart in 2008 and became a major US hit in 2009. Specify the market or use 2008.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-736",
+      "reason": null,
+      "duplicateOf": "existing-137"
+    },
+    {
+      "id": "existing-737",
+      "reason": null,
+      "duplicateOf": "existing-164"
+    },
+    {
+      "id": "existing-738",
+      "reason": null,
+      "duplicateOf": "existing-152"
+    },
+    {
+      "id": "existing-739",
+      "reason": null,
+      "duplicateOf": "existing-143"
+    },
+    {
+      "id": "existing-740",
+      "reason": null,
+      "duplicateOf": "existing-142"
+    },
+    {
+      "id": "existing-741",
+      "reason": null,
+      "duplicateOf": "existing-149"
+    },
+    {
+      "id": "existing-743",
+      "reason": null,
+      "duplicateOf": "existing-150"
+    },
+    {
+      "id": "existing-746",
+      "reason": null,
+      "duplicateOf": "existing-154"
+    },
+    {
+      "id": "existing-747",
+      "reason": null,
+      "duplicateOf": "existing-155"
+    },
+    {
+      "id": "existing-748",
+      "reason": null,
+      "duplicateOf": "existing-140"
+    },
+    {
+      "id": "existing-750",
+      "reason": null,
+      "duplicateOf": "existing-563"
+    },
+    {
+      "id": "existing-751",
+      "reason": "Snoop Dogg’s separate recording of Beautiful, with vocals by Pharrell Williams and Charlie Wilson, also appeared on a 2002 album. Naming Aguilera’s album Stripped identifies her recording.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-753",
+      "reason": null,
+      "duplicateOf": "existing-139"
+    },
+    {
+      "id": "existing-754",
+      "reason": null,
+      "duplicateOf": "existing-157"
+    },
+    {
+      "id": "existing-755",
+      "reason": null,
+      "duplicateOf": "existing-153"
+    },
+    {
+      "id": "existing-756",
+      "reason": null,
+      "duplicateOf": "existing-146"
+    },
+    {
+      "id": "existing-760",
+      "reason": "Leona Lewis’s debut single was A Moment Like This in 2006. Bleeding Love was the 2007 lead single from her debut album, Spirit.",
+      "duplicateOf": "existing-150"
+    },
+    {
+      "id": "existing-762",
+      "reason": null,
+      "duplicateOf": "existing-138"
+    },
+    {
+      "id": "existing-763",
+      "reason": null,
+      "duplicateOf": "existing-341"
+    },
+    {
+      "id": "existing-765",
+      "reason": null,
+      "duplicateOf": "existing-361"
+    },
+    {
+      "id": "existing-766",
+      "reason": "Robbie Williams was the solo artist credited for Rock DJ. The question incorrectly asks for a group.",
+      "duplicateOf": "existing-536"
+    },
+    {
+      "id": "existing-170",
+      "reason": "Eminem released a separate song titled Bad Guy in the same era. Question 594 specifies Billie Eilish’s 2019 single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-172",
+      "reason": "Aretha Franklin also released a recording of this song during the same era. Specify Adele’s original or the album 21.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-175",
+      "reason": "Mark Ronson is the credited lead artist and a producer. The phrase ‘sang alongside’ can imply he shared the lead vocal, which was performed by Bruno Mars.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-177",
+      "reason": "Erykah Badu also released a track titled Hello in 2015. Specify the UK No. 1 single from 25.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-184",
+      "reason": "Lil Nas X performed the original release. The better-known remix also features Billy Ray Cyrus, so specifying the original would make the intended answer clearer.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-188",
+      "reason": "Several artists have songs titled Believer. The clue is answerable against these options, though a year or album would make the intended recording unambiguous.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-196",
+      "reason": "Golden Hour is also the name of Kacey Musgraves’s 2018 album and its title track. A year or a reference to JVKE’s 2022 recording would distinguish the answer.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-368",
+      "reason": null,
+      "duplicateOf": "existing-174"
+    },
+    {
+      "id": "existing-374",
+      "reason": "RAYE charted with a different Love Me Again in 2019. Specify the 2013 UK number one to identify John Newman’s recording.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-379",
+      "reason": "Other singers released tracks with this title in the same era, including Halsey and Justin Bieber. Specify the 2014 UK number one.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-384",
+      "reason": "Rag'n'Bone Man is a solo artist. The single was already on the UK charts in 2016. The album of the same name appeared in 2017.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-389",
+      "reason": "The Veronicas also recorded a charting song with this title in the same era. Specify the 2018 single.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-397",
+      "reason": null,
+      "duplicateOf": "existing-191"
+    },
+    {
+      "id": "existing-398",
+      "reason": null,
+      "duplicateOf": "existing-183"
+    },
+    {
+      "id": "existing-577",
+      "reason": "Avicii is the credited producer and recording artist. Aloe Blacc sings the lead vocal. Ask which DJ or producer released the 2013 hit.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-578",
+      "reason": null,
+      "duplicateOf": "existing-178"
+    },
+    {
+      "id": "existing-582",
+      "reason": null,
+      "duplicateOf": "existing-174"
+    },
+    {
+      "id": "existing-593",
+      "reason": null,
+      "duplicateOf": "existing-393"
+    },
+    {
+      "id": "existing-595",
+      "reason": null,
+      "duplicateOf": "existing-395"
+    },
+    {
+      "id": "existing-598",
+      "reason": null,
+      "duplicateOf": "existing-200"
+    },
+    {
+      "id": "existing-599",
+      "reason": null,
+      "duplicateOf": "existing-192"
+    },
+    {
+      "id": "existing-768",
+      "reason": null,
+      "duplicateOf": "existing-168"
+    },
+    {
+      "id": "existing-769",
+      "reason": null,
+      "duplicateOf": "existing-169"
+    },
+    {
+      "id": "existing-770",
+      "reason": null,
+      "duplicateOf": "existing-173"
+    },
+    {
+      "id": "existing-771",
+      "reason": null,
+      "duplicateOf": "existing-178"
+    },
+    {
+      "id": "existing-772",
+      "reason": null,
+      "duplicateOf": "existing-171"
+    },
+    {
+      "id": "existing-773",
+      "reason": "Aretha Franklin also released a recording of this song during the same era. Specify Adele’s original or the album 21.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-775",
+      "reason": null,
+      "duplicateOf": "existing-589"
+    },
+    {
+      "id": "existing-779",
+      "reason": null,
+      "duplicateOf": "existing-180"
+    },
+    {
+      "id": "existing-780",
+      "reason": null,
+      "duplicateOf": "existing-594"
+    },
+    {
+      "id": "existing-781",
+      "reason": null,
+      "duplicateOf": "existing-179"
+    },
+    {
+      "id": "existing-783",
+      "reason": null,
+      "duplicateOf": "existing-187"
+    },
+    {
+      "id": "existing-784",
+      "reason": null,
+      "duplicateOf": "existing-186"
+    },
+    {
+      "id": "existing-785",
+      "reason": null,
+      "duplicateOf": "existing-182"
+    },
+    {
+      "id": "existing-786",
+      "reason": null,
+      "duplicateOf": "existing-371"
+    },
+    {
+      "id": "existing-787",
+      "reason": null,
+      "duplicateOf": "existing-181"
+    },
+    {
+      "id": "existing-788",
+      "reason": null,
+      "duplicateOf": "existing-191"
+    },
+    {
+      "id": "existing-789",
+      "reason": null,
+      "duplicateOf": "existing-185"
+    },
+    {
+      "id": "existing-790",
+      "reason": null,
+      "duplicateOf": "existing-190"
+    },
+    {
+      "id": "existing-792",
+      "reason": null,
+      "duplicateOf": "existing-194"
+    },
+    {
+      "id": "existing-793",
+      "reason": null,
+      "duplicateOf": "existing-195"
+    },
+    {
+      "id": "existing-794",
+      "reason": "Vance Joy is a solo singer-songwriter. The question incorrectly asks for a group.",
+      "duplicateOf": null
+    },
+    {
+      "id": "existing-796",
+      "reason": null,
+      "duplicateOf": "existing-189"
+    },
+    {
+      "id": "existing-797",
+      "reason": null,
+      "duplicateOf": "existing-200"
+    },
+    {
+      "id": "existing-798",
+      "reason": null,
+      "duplicateOf": "existing-183"
+    },
+    {
+      "id": "existing-799",
+      "reason": "The 1975 released The Sound in 2016. It made its first UK chart appearance in January 2016.",
+      "duplicateOf": null
+    }
+  ],
+  "sqliteIntegrity": "ok",
+  "foreignKeyProblems": [],
+  "answerCount": 800,
+  "playableByEra": {
+    "1960s": 92,
+    "1970s": 95,
+    "1980s": 91,
+    "1990s": 82,
+    "2000s": 77,
+    "2010s-2020s": 86
+  },
+  "playableQuestions": 523,
+  "duplicatesHeld": 178,
+  "wordingCorrections": [
+    {
+      "number": 668,
+      "original": "Which band recorded “Because the Night” with Patti Smith?",
+      "playable": "Which group took ‘Because the Night’ into the UK Top 10 in 1978?",
+      "evidence": "https://www.officialcharts.com/songs/patti-smith-group-because-the-night/"
+    },
+    {
+      "number": 333,
+      "original": "Which band recorded Closing Time?",
+      "playable": "Which band recorded ‘Closing Time’ for the album Feeling Strangely Fine?",
+      "evidence": "https://danwilsonmusic.com/music/album/feeling-strangely-fine-20th-anniversary-reissue/"
+    },
+    {
+      "number": 164,
+      "original": "Who sang Crazy with Gnarls Barkley?",
+      "playable": "Which member of Gnarls Barkley sang lead vocals on ‘Crazy’?",
+      "evidence": "https://ceelogreen.com/about/"
+    }
+  ],
+  "sourceMismatches": []
+}
