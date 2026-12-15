@@ -1,0 +1,346 @@
+/* Printed speaker, record and ink around the edge of the live game. */
+.game-screen.game-reference .game-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.game-screen.game-reference .game-art-speaker {
+  position: absolute;
+  top: 1.9%;
+  left: -0.9%;
+  width: 6.9%;
+  aspect-ratio: 0.39;
+  border: 2px solid #363636;
+  background:
+    repeating-linear-gradient(20deg, #0004 0 1px, transparent 1px 3px),
+    linear-gradient(110deg, #313131, #151515 52%, #292929);
+  box-shadow: inset 0 0 0 3px #060606, 4px 2px 0 #131313;
+  transform: perspective(420px) rotateY(13deg) rotateZ(6deg);
+  opacity: 0.74;
+}
+
+.game-screen.game-reference .game-art-speaker::before,
+.game-screen.game-reference .game-art-speaker::after {
+  position: absolute;
+  left: 11%;
+  width: 77%;
+  aspect-ratio: 1;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: radial-gradient(circle at 54% 44%,
+    #151515 0 12%, #292929 13% 17%, #070707 19% 25%,
+    #414141 27% 33%, #222 36% 45%, #090909 47% 51%,
+    #363636 53% 58%, #111 61% 66%, #202020 68% 73%);
+  box-shadow: 0 1px 0 #5556, inset 0 2px 4px #000;
+  content: "";
+}
+
+.game-screen.game-reference .game-art-speaker::before { top: 7%; }
+.game-screen.game-reference .game-art-speaker::after { top: 52%; }
+
+.game-screen.game-reference .game-art-vinyl {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 19.677%;
+  aspect-ratio: 329 / 237;
+  /* The bottom-left 329 × 237 of the 1672 × 941 reference contains only artwork. */
+  background: url("design/quiz-gameplay-concept.webp") left bottom / 508.2067% auto no-repeat;
+}
+
+.game-screen.game-reference .game-art-bolt {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: #bded25;
+}
+
+.game-screen.game-reference .game-art-bolt-green {
+  bottom: 40%;
+  left: 1.2%;
+  width: 3.2%;
+  aspect-ratio: 0.59;
+  clip-path: polygon(46% 3%, 75% 0, 53% 37%, 87% 34%, 5% 100%, 42% 53%, 9% 58%);
+}
+
+.game-screen.game-reference .game-art-bolt-pink {
+  bottom: 33.5%;
+  left: 4%;
+  width: 7.2%;
+  aspect-ratio: 1.08;
+  background: #fe2677;
+  clip-path: polygon(77% 0, 100% 7%, 64% 35%, 76% 45%, 0 100%, 47% 52%, 29% 42%);
+}
+
+.game-screen.game-reference .game-art::after {
+  position: absolute;
+  bottom: 36.3%;
+  left: 10.1%;
+  width: 3.4%;
+  aspect-ratio: 2.4;
+  background: #d0ef27;
+  clip-path: polygon(81% 4%, 100% 10%, 5% 100%);
+  content: "";
+}
+
+.game-screen.game-reference .game-art::before {
+  position: absolute;
+  bottom: -3%;
+  left: 0;
+  width: 20.2%;
+  height: 46%;
+  background:
+    radial-gradient(circle at 26% 23%, #bcee2d 0 1px, transparent 1.8px),
+    radial-gradient(circle at 42% 24%, #ff2176 0 1px, transparent 1.8px),
+    radial-gradient(circle at 30% 32%, #ff2176 0 1.5px, transparent 2.3px),
+    radial-gradient(circle at 58% 29%, #ff2176 0 1.3px, transparent 2px),
+    radial-gradient(circle at 68% 22%, #ff2176 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 76% 40%, #ff2176 0 1px, transparent 1.8px),
+    radial-gradient(circle at 61% 49%, #f81c76 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 87% 51%, #ff2176 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 82% 66%, #ff2176 0 1px, transparent 1.7px),
+    radial-gradient(circle at 74% 75%, #ff2176 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 89%, #dc206d 0 1px, transparent 1.7px),
+    radial-gradient(circle at 19% 30%, #ff2176 0 1px, transparent 1.6px),
+    radial-gradient(circle at 13% 17%, #ff2176 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 88% 74%, #ff217669 0 0.8px, transparent 1.6px) 0 0 / 9px 13px,
+    radial-gradient(circle at 48% 42%, #ff21766c 0 0.9px, transparent 1.6px) 5px 8px / 13px 17px;
+  mask-image: radial-gradient(ellipse at 63% 74%, #000 0 40%, #0009 59%, transparent 76%);
+  content: "";
+}
+
+@media (max-width: 760px) {
+  .game-screen.game-reference .game-art { display: none; }
+}
+
+/* Carry the menu artwork and illuminated signs through the whole quiz. */
+body:not([data-quiz-screen="welcome"]) {
+  --lime:#ffdd58; --pink:#ff54bc; --cyan:#54eaff; --muted:#e9dafa;
+  --ink:#100620; --panel:#190a34; --panel-raised:#2d1051; --line:#914fc4;
+  background:#120523 url('design/neon-pub-menu.webp') center / cover fixed no-repeat;
+}
+body:not([data-quiz-screen="welcome"]) .app-shell {background:linear-gradient(90deg,#12012255,#130329a8 45%,#13032855);min-height:100svh}
+body:not([data-quiz-screen="welcome"]) :is(.speaker-stack,.game-art),body:not([data-quiz-screen="welcome"])::before,body:not([data-quiz-screen="welcome"])::after {display:none}
+body .site-header {border:0;background:transparent}
+body .brand {color:white;text-shadow:0 0 6px #00ceff,0 0 18px #00baff;background:#210837;border:2px solid #54eaff;border-radius:16px;clip-path:none;box-shadow:0 0 15px #09c9ff77}
+body .app-shell .narrow-page {width:min(760px,94%);margin:clamp(16px,4vh,54px) auto;padding:clamp(16px,2.4vw,32px);background:linear-gradient(145deg,#26093bf5,#0d0525f5);border:2px solid #ff66db;border-radius:26px;box-shadow:0 0 7px #ff23c8,0 0 32px #eb15cc77,inset 0 0 30px #9d0fb738}
+@media(min-width:1100px){body .app-shell .narrow-page{width:min(56%,810px);margin-left:32%}}
+.narrow-page .screen-heading{margin-bottom:18px}
+.narrow-page :is(.screen-heading h1,h1){font-size:clamp(2.3rem,5vw,4rem);color:#fff;text-shadow:0 2px 0 #1559a2,0 0 10px #00d9ff;overflow-wrap:anywhere}
+.narrow-page .screen-heading p{margin-block:8px}
+.narrow-page :is(.section-label,.form-head){background:linear-gradient(115deg,#ab0979,#6517a5);color:white;border-radius:12px;clip-path:none}
+.narrow-page :is(.setup-era-picker,.team-form,.results-leaderboard li,.team-input){background:#17092ee8;border:1px solid #9b68de;clip-path:none;border-radius:14px}
+.narrow-page .team-input:focus {border-color:#64faff;box-shadow:0 0 12px #00dafa70}
+.app-shell :is(.narrow-page button:not(.text-button),.sound-toggle){clip-path:none;border-radius:12px;color:white;border:1px solid #68eaff;background:linear-gradient(#351861,#1b0a37);box-shadow:0 0 8px #32bff955}
+.app-shell :is(.narrow-page button,.sound-toggle,.brand)::before,.app-shell :is(.narrow-page button,.sound-toggle,.brand)::after{display:none}
+.app-shell .narrow-page :is(button.primary-button,button[aria-pressed=true]){background:linear-gradient(#fff184,#ffaf20);color:#320c36;border-color:#fff6ac;box-shadow:0 0 15px #ffb62488}
+.app-shell button:focus-visible{outline:3px solid white;outline-offset:3px}
+.app-shell .narrow-page button:hover{filter:brightness(1.22)}
+body[data-quiz-screen=game] .game-screen.game-reference{--game-lime:#ffdf60;--game-pink:#ff56c4;--game-bg:#16092b;background:linear-gradient(110deg,#17042d66,#11052ad9 45%,#24053999);border-radius:2cqw;box-shadow:0 0 25px #cc36ff66}
+.game-screen.game-reference :is(.question-panel,.scoreboard-panel,.game-team-card,.game-round-badge,.timer-panel){background:linear-gradient(150deg,#2b0c48ed,#100821f5);border-radius:1.4cqw;clip-path:none;border:.15cqw solid #57dfff;box-shadow:0 0 1cqw #12cdff77;color:white}
+.game-screen.game-reference .game-question-title{color:white;text-shadow:0 0 .65cqw #8c4afa}
+.game-screen.game-reference .game-cut-button,.game-screen.game-reference .game-button-face{clip-path:none;border-radius:1cqw}
+.game-screen.game-reference .answer-button:not(.is-correct,.is-wrong) .game-button-face{background:linear-gradient(#47115d,#1c093a);border:.15cqw solid #ff69da;box-shadow:inset 0 0 1cqw #ff31df66}
+.game-screen.game-reference .answer-button:not(.is-correct,.is-wrong) .answer-copy{color:white}
+.game-screen.game-reference .game-wordmark{background:#200930;border:2px solid #ff61dd;border-radius:1cqw;box-shadow:0 0 1cqw #ff3dc883;display:grid;place-items:center}
+.game-screen.game-reference .game-wordmark::after{content:'LAST ORDERS';font:italic 4.6cqw Impact,sans-serif;color:white;text-shadow:0 0 .4cqw #00ddff,0 0 1cqw #00cfff}
+@media(max-width:700px){.narrow-page .setup-era-options{display:grid;grid-template-columns:repeat(2,1fr)}.narrow-page .setup-era-options button{min-height:42px}.narrow-page .setup-era-options button:last-child{grid-column:1/-1}.narrow-page .team-input{min-width:0;font-size:16px}}
+
+.game-screen.game-reference .answer-button:not(.is-correct,.is-wrong) .answer-letter{color:#ffe771}
+.game-screen.game-reference .timer-panel{border:none;box-shadow:none;background:transparent;overflow:visible}
+.game-screen.game-reference .game-team-card::before,.game-screen.game-reference .question-panel::before{display:none}
+.game-screen.game-reference .scoreboard-panel .mini-leaderboard li{background-color:#140924}
+body:not([data-quiz-screen=welcome]) .brand-name{color:#fff;background:none;text-shadow:0 0 7px #00daff}
+@media(min-width:831px) and (min-height:451px) and (min-aspect-ratio:1.151){
+ .game-screen.game-reference .game-question-title{font-size:4.55cqw;line-height:1.04;text-wrap:balance}
+ .game-screen.game-reference .game-question-title.is-long{font-size:3.65cqw}
+ .game-screen.game-reference .game-question-title.is-extra-long{font-size:3cqw}
+ .game-screen.game-reference .has-feedback .game-question-title{font-size:3.25cqw}
+ .game-screen.game-reference .has-feedback .game-question-title.is-extra-long{font-size:2.55cqw}
+}
+@media(max-width:830px),(max-aspect-ratio:1.15){
+ .game-screen.game-reference .game-wordmark::after{font-size:clamp(15px,5cqw,34px)}
+ .game-screen.game-reference .game-question-display{background:#18072de8;padding:9px;border-radius:12px;border:1px solid #49dfff}
+ .game-screen.game-reference .game-question-title{overflow-wrap:anywhere}
+ .game-screen.game-reference .answer-button{border-radius:10px}
+}
+
+/* Touch setup and live host controls */
+button,select{touch-action:manipulation}
+.length-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 4px;margin:12px 0 16px;font:600 15px/1.35 system-ui;color:white}
+.length-picker select{min-height:44px;min-width:76px;background:#291046;color:white;border:1px solid #52ddff;border-radius:10px;padding:6px 12px;font:700 17px system-ui;cursor:pointer}
+.length-picker select:focus-visible{outline:3px solid #ffdf64}
+#game-summary{font-size:14px;margin:0 0 0 auto;color:#84efff}
+.narrow-page :is(.text-button,.remove-team,.setup-era-options button){min-height:44px;min-width:44px}
+.narrow-page .team-input{font:600 17px system-ui;letter-spacing:normal;text-transform:none}
+.narrow-page .team-input::placeholder{font-size:14px}
+.narrow-page .form-error:not(:empty){color:#ffafd2;background:#3e0a33;padding:10px;border-radius:8px}
+.game-reference .game-round-badge{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;row-gap:4px;padding:3px 5px;line-height:1.08;font-size:2cqw}
+.quiz-position{display:block;flex:0 0 100%;color:#77eeff;font:700 1.1cqw/1.1 system-ui;text-align:center;letter-spacing:.05em;text-transform:uppercase}
+.game-reference .game-question-title {padding-block:.07em;overflow:visible;line-height:1.1}
+.game-reference .answer-button.is-correct .game-button-face{background:linear-gradient(#71ffcf,#13e595);color:#041c26}
+.game-reference .answer-button.is-correct .answer-copy{color:#041c26}
+.game-reference .answer-button.is-incorrect .game-button-face{background:#ff6596}
+.game-reference .scoreboard-panel .team-name,.narrow-page .team-name{overflow-wrap:anywhere;min-width:0}
+.game-reference .game-team-caption strong{min-width:0;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+@media(max-width:830px),(max-height:450px),(max-aspect-ratio:1.15){
+ .game-screen.game-reference .game-round-badge{font-size:clamp(13px,3.9cqw,24px);min-height:54px;column-gap:4px;height:auto}
+ .quiz-position{font-size:clamp(11px,2.8cqw,15px)}
+ .game-screen.game-reference .game-question-title{font:800 clamp(17px,5.1cqw,30px)/1.23 system-ui;letter-spacing:-.025em;text-wrap:balance;max-height:none;overflow-wrap:anywhere}
+ .game-screen.game-reference .game-question-display{min-height:106px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center}
+ .game-screen.game-reference .answer-button{min-height:64px;height:auto;padding:12px 9px;white-space:normal}
+ .game-screen.game-reference .answer-copy{font:750 clamp(15px,4cqw,21px)/1.25 system-ui;letter-spacing:normal;overflow-wrap:anywhere;white-space:normal;min-width:0}
+ .game-screen.game-reference .game-answer-label{min-width:0;max-width:100%;white-space:normal}
+ .game-screen.game-reference .answer-letter{font:800 15px system-ui}
+ .game-screen.game-reference .answers-grid{grid-template-rows:repeat(2,minmax(64px,auto));gap:10px}
+ .game-screen.game-reference .game-stage{padding-bottom:max(16px,env(safe-area-inset-bottom));row-gap:14px}
+ .game-screen.game-reference .mini-leaderboard li,.game-screen.game-reference .game-award-player{min-height:44px}
+ .game-screen.game-reference .team-name{font:700 14px/1.25 system-ui;white-space:normal}
+ .game-screen.game-reference .game-next{min-height:52px}
+ .game-screen.game-reference .game-sidebar{gap:12px}
+ .game-screen.game-reference .game-team-caption strong{white-space:normal;overflow-wrap:anywhere}
+ .game-screen.game-reference .game-team-card{height:auto}
+ .game-screen.game-reference .game-team-caption{min-width:0}
+}
+@media(max-width:700px){
+ body .app-shell .narrow-page{width:calc(100% - 24px);margin:8px auto 22px;padding:14px;border-radius:18px}
+ .narrow-page .setup-era-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .narrow-page .setup-era-options button{padding:4px;font-size:15px}
+ .narrow-page .setup-era-picker{padding:10px}
+ .narrow-page .screen-heading p{font-size:14px;line-height:1.4}
+ .narrow-page .screen-heading{margin-bottom:12px}
+ #game-summary{width:100%;margin:0}
+ .narrow-page .team-entry{grid-template-columns:24px minmax(0,1fr) 44px;gap:5px}
+ .narrow-page .team-input{width:100%;padding-inline:8px}
+ .narrow-page .team-entries{padding-inline:8px}
+ .narrow-page .team-form{min-width:0}
+ .app-shell .site-header{width:calc(100% - 24px);padding-block:8px}
+ .game-screen.game-reference{width:100%;padding:10px}
+ .game-screen.game-reference .game-wordmark{min-height:48px}
+}
+@media(max-width:359px){.game-screen.game-reference .answer-copy{font-size:14px}.game-screen.game-reference .game-round-badge{font-size:12px}}
+
+/* Keep decorative glows inside the viewport. */
+body:not([data-quiz-screen=welcome]) .app-shell{overflow-x:clip}
+body .app-shell .site-header{transform:none}
+.game-screen.game-reference .scoreboard-heading{min-height:44px;font-size:clamp(14px,1.55cqw,26px);line-height:1.05}
+.game-screen.game-reference .scoreboard-panel{grid-template-rows:max(44px,3cqw) minmax(0,1fr)}
+.game-screen.game-reference .is-awaiting-award .mini-leaderboard{overflow-y:auto;grid-template-rows:repeat(var(--team-count),minmax(44px,1fr));scrollbar-width:thin;scrollbar-color:#ff66ca #260b42}
+.game-screen.game-reference .game-award-player{min-height:44px}
+.game-screen.game-reference .game-award-player .team-name{font:700 clamp(12px,1cqw,17px)/1.15 system-ui;white-space:normal;overflow-wrap:anywhere}
+.game-screen.game-reference .game-award-player:focus-visible{outline:2px solid #6defff;outline-offset:-3px}
+.game-screen.game-reference .answer-button .answer-letter{white-space:nowrap}
+#reset-played{margin-top:12px;min-height:44px}
+@media(min-width:831px) and (min-height:451px) and (min-aspect-ratio:1.151){
+ .game-screen.game-reference .game-team-caption strong{font-size:clamp(14px,1.45cqw,32px);line-height:1.2}
+ .game-screen.game-reference .mini-leaderboard .team-name{font-size:clamp(12px,1.23cqw,25px);line-height:1.1}
+ .game-screen.game-reference .game-question-title{line-height:1.06;padding-block:0}
+ .game-screen.game-reference .game-round-badge{height:auto;min-height:5.8cqw}
+}
+@media(max-width:700px){
+ .game-screen.game-reference .scoreboard-heading{font-size:18px}
+ .game-screen.game-reference .game-award-player .team-name{font-size:14px}
+ .game-screen.game-reference .mini-leaderboard{grid-auto-rows:minmax(44px,auto)}
+ .game-screen.game-reference .scoreboard-panel{grid-template-rows:44px auto}
+ .game-screen.game-reference .game-award-player{padding-block:4px}
+ .narrow-page .screen-heading p:last-child{font-size:13px}
+ .narrow-page .setup-actions{gap:9px}
+ .narrow-page .setup-era-options button{line-height:1.08;white-space:normal}
+}
+
+/* Show presentation and touch controls */
+.show-loading,.show-controls,.show-intro,.best-run {font:600 1rem/1.45 system-ui,sans-serif;color:#effcff}
+.show-loading {margin:12vh auto;max-width:28rem;text-align:center;background:#180d27;padding:2rem;border:1px solid #f478cf;border-radius:20px}
+.show-controls {display:grid;gap:4px;margin:12px 0 20px;text-align:left}
+.show-controls label,.show-controls summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid #ffffff26;cursor:pointer}
+.show-controls input {accent-color:#ff68bc;width:24px;height:24px;flex:none}
+.show-controls [type=range] {width:52%}
+.show-controls summary {color:#80f4ff}
+.show-controls summary::after {content:'+'}
+.show-controls details[open] summary::after {content:'−'}
+.neon-dialog[open] {max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+body :is(button,input,select,summary):focus-visible {outline:3px solid white!important;outline-offset:3px;box-shadow:0 0 0 6px #240f38!important}
+h1[tabindex='-1']:focus {outline:none}
+.show-intro {position:absolute;bottom:102%;width:100%;text-align:center;font-size:clamp(11px,1.05vw,19px);color:#ffebae;text-shadow:0 2px 5px black;letter-spacing:.01em}
+.best-run {color:#78faff;text-align:center;margin:6px auto;grid-column:1/-1;font-size:clamp(14px,1.4vw,22px)}
+.game-round-badge {position:relative}
+.show-progress {position:absolute;bottom:0;left:6%;width:88%;height:3px;border-radius:8px;background:#ffffff33}
+.show-progress::before {display:block;content:'';height:100%;width:var(--done);background:#66fbff;box-shadow:0 0 9px #32cbff;border-radius:8px}
+.game-reference .answer-button.locked-in {outline:3px solid #fff1aa;filter:brightness(1.4)}
+.game-reference .answer-button {touch-action:manipulation;transition:transform .14s ease,filter .16s ease}
+.game-reference .answer-button:enabled:active {transform:scale(.975)}
+.game-reference .answer-feedback {overflow-wrap:anywhere}
+.game-reference .answer-copy,.winner-line,.results-leaderboard {overflow-wrap:anywhere}
+.setup-screen .team-input {font-size:max(16px,1rem)}
+.setup-screen .screen-heading p:last-child,.results-screen .best-run {line-height:1.45}
+@media(max-width:920px),(max-aspect-ratio:1.15),(max-height:550px){
+ .neon-menu .show-intro {position:static;font-size:clamp(11px,3.4vw,16px);grid-column:1/-1}
+ .neon-menu .neon-actions {margin:clamp(12px,3vh,34px) auto;gap:clamp(10px,1.65vh,18px)}
+ .neon-menu .neon-tools::before {content:'LAST ORDERS';margin-right:auto;font:italic 900 clamp(14px,4vw,21px) Impact,system-ui;color:#ffe673;text-shadow:0 0 12px #ff428a}
+ .neon-menu .neon-tools {align-items:center;padding-top:env(safe-area-inset-top)}
+ .neon-menu .neon-eras {padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:830px),(max-aspect-ratio:1.15),(max-height:450px){
+ body .game-reference .answer-button {min-height:clamp(68px,9svh,98px);border-radius:14px}
+ body .game-reference .answer-button .answer-copy {font:700 clamp(15px,3.9vw,21px)/1.24 system-ui,sans-serif;white-space:normal}
+ body .game-reference .game-question-display .game-question-title {font:800 clamp(18px,4.9vw,29px)/1.23 system-ui,sans-serif;letter-spacing:-.025em}
+ .game-reference .game-question-display {border-radius:16px;padding-block:16px}
+ .game-reference .game-reference-bar {margin-top:env(safe-area-inset-top)}
+ .game-reference #next-question,.game-reference [data-award-team] {min-height:48px}
+ .game-reference #next-question {margin-bottom:env(safe-area-inset-bottom)}
+ .setup-screen .remove-team,.neon-tool,.neon-era {min-height:44px}
+}
+@media(max-height:550px) and (orientation:landscape){.neon-menu .neon-tools::before {display:none}.neon-menu .neon-actions {margin:8px auto}}
+@keyframes stage-rise {from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes score-lift {40%{transform:scale(1.12);filter:brightness(1.3)}}
+@media(prefers-reduced-motion:no-preference){
+ .opening .game-round-badge,.results-screen .winner-crown,.results-screen .results-leaderboard,.game-reference .answer-feedback {animation:stage-rise .38s ease-out both}
+ .score-pop,.final-screen .winner-line {animation:score-lift .52s ease-out}
+}
+.still *,.still *::before,.still *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+@media(max-width:920px),(max-aspect-ratio:1.15),(max-height:550px){
+ .neon-menu .neon-tools {display:flex;width:100%;box-sizing:border-box;justify-content:flex-end;gap:8px;padding-inline:12px;left:auto;right:auto}
+ .neon-menu .neon-tools::before {white-space:nowrap;letter-spacing:.025em}
+ .neon-menu .neon-tool {flex:0 0 44px;width:44px;height:44px}
+}
+@media(max-width:830px),(max-aspect-ratio:1.15),(max-height:450px){
+ body .game-screen.game-reference button.answer-button {min-height:clamp(70px,9svh,98px)!important}
+ body .game-screen.game-reference button.answer-button .answer-copy {font:700 clamp(15px,3.9vw,21px)/1.24 system-ui,sans-serif!important}
+ body .game-screen.game-reference .game-question-display h1.game-question-title {font:800 clamp(18px,4.9vw,29px)/1.23 system-ui,sans-serif!important}
+}
+
+/* Size text independently of the artwork and allow wrapped copy to grow. */
+.game-screen.game-reference .game-question-display .game-question-title {padding:0;line-height:1.14;flex-shrink:0}
+@media(min-width:831px) and (min-height:451px) and (min-aspect-ratio:1.151){
+ .game-screen.game-reference .game-question-display .game-question-title {flex-shrink:1;font-family:system-ui,sans-serif;font-weight:850;letter-spacing:-.035em;transform:none;width:100%;font-size:3.12cqw}
+ .game-screen.game-reference .has-feedback .game-question-title {font-size:2.35cqw}
+ .game-screen.game-reference .answer-copy {font-family:system-ui,sans-serif;font-weight:750;letter-spacing:-.025em;font-size:min(2.28cqw,1em);line-height:1.12}
+ .neon-actions .show-intro {background:#140620e6;border-radius:20px;padding:.25em .5em}
+}
+@media(max-width:830px),(max-height:450px),(max-aspect-ratio:1.15){
+ .game-screen.game-reference .game-question-display .game-question-title {width:100%;transform:none;max-height:none;height:auto}
+ .game-screen.game-reference .answer-button .game-answer-label {transform:none;white-space:normal}
+ .game-screen.game-reference .answer-feedback p {font-size:14px;line-height:1.35}
+ .game-screen.game-reference .game-team-caption strong {white-space:normal;overflow-wrap:anywhere}
+}
+.game-screen.game-reference .answer-feedback.is-correct strong {color:#62ffe0}
+
+.show-count {width:min(92vw,760px);margin:10vh auto;padding:clamp(20px,5vw,72px);border-radius:26px;text-align:center;background:radial-gradient(ellipse at top,#4f185e,#150b25 75%);border:2px solid #5ef3ff;box-shadow:0 0 40px #df24b25e,inset 0 0 32px #28f7ff20;animation:stage-rise .32s ease-out}
+.show-count h1 {font:italic 900 clamp(40px,9vw,110px)/1.1 Impact,system-ui;color:white;text-shadow:0 0 16px #ff46b0;margin:.25em 0}
+.show-count p {font:700 clamp(14px,2vw,24px)/1.4 system-ui;color:#ffdf81;letter-spacing:.045em}
+.show-count button {margin-top:20px;min-height:48px}
+.game-screen.game-reference .game-question-display .game-question-title {line-height:1.24;overflow:visible}
+
+@media(min-width:831px) and (min-height:451px) and (min-aspect-ratio:1.151){
+ .game-screen.game-reference .game-question-display.has-feedback .game-question-title {font-size:2.15cqw;line-height:1.14}
+ .game-screen.game-reference .game-question-display.has-feedback .answer-feedback {margin-top:.35cqw;padding-block:.3cqw}
+}
+
+.show-controls details p {font:400 16px/1.5 system-ui,sans-serif;color:#f3ebfa;margin:1em 0}
+.show-controls details a {color:#90f7ff;text-decoration:underline;text-underline-offset:3px}
+.show-controls details summary:focus-visible {outline:3px solid #fff;outline-offset:2px}
