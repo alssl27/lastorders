@@ -62,11 +62,24 @@
     return true;
   }
 
+
+  function uniqueQuestions() {
+    const ids = new Set(), prompts = new Set();
+    return function accept(q) {
+      const text = String(q.question || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      if ((q.id != null && ids.has(q.id)) || (text && prompts.has(text))) return false;
+      if (q.id != null) ids.add(q.id);
+      if (text) prompts.add(text);
+      return true;
+    };
+  }
+
   function buildQuizRounds(rounds, questionsPerRound, rng) {
     var random = rng || Math.random;
 
+    var accept = uniqueQuestions();
     return rounds.map(function prepareRound(round) {
-      var selectedQuestions = shuffle(round.questions, random)
+      var selectedQuestions = shuffle(round.questions, random).filter(accept)
         .slice(0, questionsPerRound || round.questions.length)
         .map(function prepareQuestion(question) {
           return {
@@ -85,7 +98,7 @@
         accent: round.accent,
         questions: selectedQuestions
       };
-    });
+    }).filter(round => round.questions.length > 0);
   }
 
   function buildRandomQuiz(rounds, totalQuestions, rng) {
@@ -101,12 +114,13 @@
       });
     });
 
-    var shuffledSource = shuffle(source, random);
+    var accept = uniqueQuestions();
+    var shuffledSource = shuffle(source, random).filter(item => accept(item.question));
     var selected = rounds.map(function chooseRoundQuestion(round) {
       return shuffledSource.find(function belongsToRound(item) {
         return item.round.id === round.id;
       });
-    });
+    }).filter(Boolean);
 
     shuffledSource.forEach(function fillQuestion(item) {
       if (selected.length >= totalQuestions || selected.indexOf(item) !== -1) return;

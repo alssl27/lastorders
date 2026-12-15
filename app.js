@@ -44,7 +44,7 @@
       window.QUESTION_ROUNDS = await loadLocalBankData("offline-questions.js", "LastOrdersOfflineRounds");
     } catch (error) {
       window.QUESTION_ROUNDS = [];
-      showToast("Could not load the question bank. Open the quiz with OPEN QUIZ.cmd to retry.");
+      showToast("Could not load the question bank. Refresh the page to retry.");
     }
   }
 
