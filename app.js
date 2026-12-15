@@ -3,8 +3,9 @@
 
   var TIMER_SECONDS = 20;
   var QUESTIONS_PER_ROUND = 50;
+  var roundLength = QUESTIONS_PER_ROUND;
   var QUESTION_HISTORY_KEY = "last-orders-used-question-ids";
-  var EXHAUSTED_MESSAGE = "All questions in this mode have been used. Choose another era with unused questions.";
+  var EXHAUSTED_MESSAGE = "Choose another era or reset played questions in Quiz Settings.";
   var selectedMode = "random";
   var database = window.QuizDatabase;
   var localAnswers;
@@ -130,7 +131,7 @@
       return '<button class="neon-hit neon-era" type="button" data-mode="' + mode +
         '" aria-label="' + escapeHtml(modeLabels[mode]) + '"' + (available ? '' : ' disabled') + '>' +
         '<span class="neon-era-disc" aria-hidden="true"></span>' +
-        '<span class="neon-era-label">' + (mode === "now" ? "2010s" : modeLabels[mode]) + '</span>' +
+        '<span class="neon-era-label">' + (mode === "now" ? "2010s+" : modeLabels[mode]) + '</span>' +
       '</button>';
     }).join("");
     setScreenMarkup(
@@ -207,9 +208,9 @@
     } else if (panel === "settings") {
       body = '<div class="neon-settings-actions">' +
         '<button class="secondary-button" id="settings-sound" type="button">' + icon("sound") + '<span></span></button>' +
-        '</div><p>The quiz draws from unused questions in a random order.</p>';
+        '</div><p>Questions are shuffled and saved as played on this device.</p><button type="button" class="secondary-button" id="reset-played">Reset played questions</button>';
     } else {
-      body = '<p>Choose an era or play all eras together. Enter the names of at least two players or teams.</p>' +
+      body = '<p>Choose an era or play all eras together. Enter the names of at least two players or teams. Pick 5, 10, 25 or 50 questions per era.</p>' +
         '<p>Select the answer within 20 seconds. If it is correct, the quizmaster clicks the player or team who answered. They earn 100 points plus 5 for every second left.</p>' +
         '<p class="neon-age-note"><strong>18+</strong> Sound reactions contain strong language. You can mute them any time.</p>';
     }
@@ -228,6 +229,15 @@
       document.getElementById("settings-sound").addEventListener("click", toggleSound);
       updateSoundToggle();
     }
+    const resetPlayed = dialog.querySelector('#reset-played');
+    if (resetPlayed) resetPlayed.addEventListener('click', function () {
+      if (!window.confirm('Allow previously played questions in future games on this device? Scores will be kept.')) return;
+      try { window.localStorage.removeItem(QUESTION_HISTORY_KEY); }
+      catch { resetPlayed.textContent = 'Unable to clear saved history'; return; }
+      usedQuestionIds.clear();
+      resetPlayed.textContent = 'Question history reset';
+      resetPlayed.disabled = true;
+    });
     dialog.showModal();
   }
 
@@ -254,13 +264,16 @@
         '<div class="screen-heading">' +
           '<p class="section-label">PICK YOUR PLAYERS</p>' +
           '<h1>Name the teams</h1>' +
-          '<p>Add between 2 and ' + MAX_TEAMS + ' players or teams.</p>' +
+          '<p>Add 2 to ' + MAX_TEAMS + ' players or teams. 18+ · Sound includes strong language.</p>' +
         '</div>' +
         '<section class="setup-era-picker" aria-labelledby="setup-era-heading">' +
           '<h2 id="setup-era-heading">Choose an era</h2>' +
           '<div class="setup-era-options" role="group" aria-labelledby="setup-era-heading">' + eraButtons + '</div>' +
-          (eraModes.every(hasMode) ? '' : '<p class="setup-era-note">Open the quiz with OPEN QUIZ.cmd to use all six eras.</p>') +
+          (eraModes.every(hasMode) ? '' : '<p class="setup-era-note">Some eras are unavailable. Refresh to try again.</p>') +
         '</section>' +
+        '<div class="length-picker"><label for="round-length">Questions per era</label>' +
+        '<select id="round-length">' + [5,10,25,50].map(n => '<option value="' + n + '"' + (roundLength === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
+        '<p id="game-summary" aria-live="polite"></p></div>' +
         '<div class="team-form" id="team-form">' +
           '<div class="form-head"><span>LINE-UP</span><span id="team-count">' + teamDraft.length + ' / ' + MAX_TEAMS + '</span></div>' +
           '<div class="team-entries">' + teamRows + '</div>' +
@@ -290,12 +303,22 @@
   }
 
   function bindSetupEvents() {
+    const lengthPicker = document.getElementById('round-length');
+    function updateSummary() {
+      const available = filterUnusedRounds(window.QUESTION_ROUNDS, readUsedQuestionIds())
+        .filter(r => selectedMode === 'random' || r.id === modeRoundIds[selectedMode]);
+      const total = available.reduce((sum,r) => sum + Math.min(roundLength,r.questions.length),0);
+      document.getElementById('game-summary').textContent = total ? available.length + (available.length === 1 ? ' era' : ' eras') + ' · ' + total + (total === 1 ? ' question' : ' questions') + ' · 20s each' : 'Choose another era or reset played questions in Quiz Settings.';
+    }
+    lengthPicker.addEventListener('change', () => { roundLength = Number(lengthPicker.value); updateSummary(); });
+    updateSummary();
     var form = document.getElementById("team-form");
     var eraButtons = Array.from(app.querySelectorAll("[data-setup-mode]"));
     eraButtons.forEach(function bindEra(button) {
       button.addEventListener("click", function switchEra() {
         if (!hasMode(button.dataset.setupMode)) return;
         selectedMode = button.dataset.setupMode;
+        updateSummary();
         eraButtons.forEach(function updateSelection(choice) {
           choice.setAttribute("aria-pressed", String(choice === button));
         });
@@ -377,7 +400,7 @@
 
     var freshQuestions = filterUnusedRounds(rounds, readUsedQuestionIds());
     if (selectedMode === "random") freshQuestions = window.QuizCore.shuffle(freshQuestions);
-    return window.QuizCore.buildQuizRounds(freshQuestions, QUESTIONS_PER_ROUND);
+    return window.QuizCore.buildQuizRounds(freshQuestions, roundLength);
   }
 
   function filterUnusedRounds(rounds, usedIds) {
@@ -537,8 +560,8 @@
 
           '<aside class="game-sidebar" aria-label="Player scores and next question">' +
             '<div class="scoreboard-panel' + (needsRecipient ? ' is-awaiting-award' : '') + '">' +
-              (needsRecipient ? '<div class="scoreboard-heading game-award-heading" id="quiz-award-instructions"><span>AWARD +' + state.answerResult.points + ' PTS</span></div>' :
-                '<button class="scoreboard-heading" id="add-points" type="button" aria-label="Add bonus points to the current player or team" title="Add bonus points"><span>TEAM TURN</span>' + icon("arrow") + '</button>') +
+              (needsRecipient ? '<div class="scoreboard-heading game-award-heading" id="quiz-award-instructions"><span>Pick team · +' + state.answerResult.points + ' PTS</span></div>' :
+                '<button class="scoreboard-heading" id="add-points" type="button" aria-label="Add bonus points to the current player or team" title="Add bonus points"><span>Bonus points</span>' + icon("arrow") + '</button>') +
               '<ol class="mini-leaderboard" style="--team-count:' + state.teams.length + '">' + buildMiniLeaderboard(activeTeam.id) + '</ol>' +
             '</div>' +
             '<button class="game-next game-cut-button" id="next-question" type="button"' + (state.answerLocked && !needsRecipient ? '' : ' disabled') + '>' +
@@ -564,10 +587,23 @@
     });
     updateSoundToggle();
 
+    const badge = app.querySelector('.game-round-badge');
+    const progress = app.querySelector('.question-progress');
+    if (badge && progress) {
+      const count = document.createElement('small');
+      count.className = 'quiz-position';
+      count.setAttribute('aria-hidden','true');
+      count.textContent = progress.textContent;
+      badge.appendChild(count);
+    }
     var nextButton = document.getElementById("next-question");
     nextButton.addEventListener("click", withQuestionHistory(advanceQuestion));
     if (needsRecipient) {
-      recipientButtons[0].focus();
+      recipientButtons[0].focus({preventScroll:true});
+      const awardHeading = document.getElementById('quiz-award-instructions');
+      if (awardHeading && awardHeading.getBoundingClientRect().bottom > window.innerHeight - 45) {
+        awardHeading.scrollIntoView({block:'center'});
+      }
     } else if (state.answerLocked) {
       nextButton.focus({ preventScroll: true });
     } else {
@@ -1118,7 +1154,7 @@
         '<div class="winner-crown" aria-hidden="true">' + icon("trophy") + '</div>' +
         '<p class="section-label">' + (isTie ? 'IT’S A DEAD HEAT' : 'THE PUB HAS SPOKEN') + '</p>' +
         '<h1>' + escapeHtml(winnerNames) + '</h1>' +
-        '<p class="winner-line">' + (isTie ? 'share the crown with ' : 'win with ') + '<strong>' + winners[0].score.toLocaleString() + ' points!</strong></p>' +
+        '<p class="winner-line">' + (isTie ? 'share the crown with ' : 'won with ') + '<strong>' + winners[0].score.toLocaleString() + ' points!</strong></p>' +
         '<ol class="results-leaderboard final-leaderboard">' + buildLeaderboardRows(state.teams) + '</ol>' +
         '<div class="final-actions">' +
           '<button class="primary-button" id="restart-quiz" type="button">RESTART QUIZ ' + icon("arrow") + '</button>' +
@@ -1195,6 +1231,7 @@
   function updateSoundToggle() {
     soundToggle.classList.toggle("is-muted", muted);
     soundToggle.setAttribute("aria-pressed", String(muted));
+    soundToggle.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
     soundLabel.textContent = muted ? "REACTIONS MUTED" : "REACTIONS ON";
     var gameSound = document.getElementById("game-sound");
     if (gameSound) {

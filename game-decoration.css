@@ -168,3 +168,86 @@ body:not([data-quiz-screen=welcome]) .brand-name{color:#fff;background:none;text
  .game-screen.game-reference .game-question-title{overflow-wrap:anywhere}
  .game-screen.game-reference .answer-button{border-radius:10px}
 }
+
+/* Touch setup and live host controls */
+button,select{touch-action:manipulation}
+.length-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 4px;margin:12px 0 16px;font:600 15px/1.35 system-ui;color:white}
+.length-picker select{min-height:44px;min-width:76px;background:#291046;color:white;border:1px solid #52ddff;border-radius:10px;padding:6px 12px;font:700 17px system-ui;cursor:pointer}
+.length-picker select:focus-visible{outline:3px solid #ffdf64}
+#game-summary{font-size:14px;margin:0 0 0 auto;color:#84efff}
+.narrow-page :is(.text-button,.remove-team,.setup-era-options button){min-height:44px;min-width:44px}
+.narrow-page .team-input{font:600 17px system-ui;letter-spacing:normal;text-transform:none}
+.narrow-page .team-input::placeholder{font-size:14px}
+.narrow-page .form-error:not(:empty){color:#ffafd2;background:#3e0a33;padding:10px;border-radius:8px}
+.game-reference .game-round-badge{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;row-gap:4px;padding:3px 5px;line-height:1.08;font-size:2cqw}
+.quiz-position{display:block;flex:0 0 100%;color:#77eeff;font:700 1.1cqw/1.1 system-ui;text-align:center;letter-spacing:.05em;text-transform:uppercase}
+.game-reference .game-question-title {padding-block:.07em;overflow:visible;line-height:1.1}
+.game-reference .answer-button.is-correct .game-button-face{background:linear-gradient(#71ffcf,#13e595);color:#041c26}
+.game-reference .answer-button.is-correct .answer-copy{color:#041c26}
+.game-reference .answer-button.is-incorrect .game-button-face{background:#ff6596}
+.game-reference .scoreboard-panel .team-name,.narrow-page .team-name{overflow-wrap:anywhere;min-width:0}
+.game-reference .game-team-caption strong{min-width:0;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+@media(max-width:830px),(max-height:450px),(max-aspect-ratio:1.15){
+ .game-screen.game-reference .game-round-badge{font-size:clamp(13px,3.9cqw,24px);min-height:54px;column-gap:4px;height:auto}
+ .quiz-position{font-size:clamp(11px,2.8cqw,15px)}
+ .game-screen.game-reference .game-question-title{font:800 clamp(17px,5.1cqw,30px)/1.23 system-ui;letter-spacing:-.025em;text-wrap:balance;max-height:none;overflow-wrap:anywhere}
+ .game-screen.game-reference .game-question-display{min-height:106px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center}
+ .game-screen.game-reference .answer-button{min-height:64px;height:auto;padding:12px 9px;white-space:normal}
+ .game-screen.game-reference .answer-copy{font:750 clamp(15px,4cqw,21px)/1.25 system-ui;letter-spacing:normal;overflow-wrap:anywhere;white-space:normal;min-width:0}
+ .game-screen.game-reference .game-answer-label{min-width:0;max-width:100%;white-space:normal}
+ .game-screen.game-reference .answer-letter{font:800 15px system-ui}
+ .game-screen.game-reference .answers-grid{grid-template-rows:repeat(2,minmax(64px,auto));gap:10px}
+ .game-screen.game-reference .game-stage{padding-bottom:max(16px,env(safe-area-inset-bottom));row-gap:14px}
+ .game-screen.game-reference .mini-leaderboard li,.game-screen.game-reference .game-award-player{min-height:44px}
+ .game-screen.game-reference .team-name{font:700 14px/1.25 system-ui;white-space:normal}
+ .game-screen.game-reference .game-next{min-height:52px}
+ .game-screen.game-reference .game-sidebar{gap:12px}
+ .game-screen.game-reference .game-team-caption strong{white-space:normal;overflow-wrap:anywhere}
+ .game-screen.game-reference .game-team-card{height:auto}
+ .game-screen.game-reference .game-team-caption{min-width:0}
+}
+@media(max-width:700px){
+ body .app-shell .narrow-page{width:calc(100% - 24px);margin:8px auto 22px;padding:14px;border-radius:18px}
+ .narrow-page .setup-era-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .narrow-page .setup-era-options button{padding:4px;font-size:15px}
+ .narrow-page .setup-era-picker{padding:10px}
+ .narrow-page .screen-heading p{font-size:14px;line-height:1.4}
+ .narrow-page .screen-heading{margin-bottom:12px}
+ #game-summary{width:100%;margin:0}
+ .narrow-page .team-entry{grid-template-columns:24px minmax(0,1fr) 44px;gap:5px}
+ .narrow-page .team-input{width:100%;padding-inline:8px}
+ .narrow-page .team-entries{padding-inline:8px}
+ .narrow-page .team-form{min-width:0}
+ .app-shell .site-header{width:calc(100% - 24px);padding-block:8px}
+ .game-screen.game-reference{width:100%;padding:10px}
+ .game-screen.game-reference .game-wordmark{min-height:48px}
+}
+@media(max-width:359px){.game-screen.game-reference .answer-copy{font-size:14px}.game-screen.game-reference .game-round-badge{font-size:12px}}
+
+/* Keep decorative glows inside the viewport. */
+body:not([data-quiz-screen=welcome]) .app-shell{overflow-x:clip}
+body .app-shell .site-header{transform:none}
+.game-screen.game-reference .scoreboard-heading{min-height:44px;font-size:clamp(14px,1.55cqw,26px);line-height:1.05}
+.game-screen.game-reference .scoreboard-panel{grid-template-rows:max(44px,3cqw) minmax(0,1fr)}
+.game-screen.game-reference .is-awaiting-award .mini-leaderboard{overflow-y:auto;grid-template-rows:repeat(var(--team-count),minmax(44px,1fr));scrollbar-width:thin;scrollbar-color:#ff66ca #260b42}
+.game-screen.game-reference .game-award-player{min-height:44px}
+.game-screen.game-reference .game-award-player .team-name{font:700 clamp(12px,1cqw,17px)/1.15 system-ui;white-space:normal;overflow-wrap:anywhere}
+.game-screen.game-reference .game-award-player:focus-visible{outline:2px solid #6defff;outline-offset:-3px}
+.game-screen.game-reference .answer-button .answer-letter{white-space:nowrap}
+#reset-played{margin-top:12px;min-height:44px}
+@media(min-width:831px) and (min-height:451px) and (min-aspect-ratio:1.151){
+ .game-screen.game-reference .game-team-caption strong{font-size:clamp(14px,1.45cqw,32px);line-height:1.2}
+ .game-screen.game-reference .mini-leaderboard .team-name{font-size:clamp(12px,1.23cqw,25px);line-height:1.1}
+ .game-screen.game-reference .game-question-title{line-height:1.06;padding-block:0}
+ .game-screen.game-reference .game-round-badge{height:auto;min-height:5.8cqw}
+}
+@media(max-width:700px){
+ .game-screen.game-reference .scoreboard-heading{font-size:18px}
+ .game-screen.game-reference .game-award-player .team-name{font-size:14px}
+ .game-screen.game-reference .mini-leaderboard{grid-auto-rows:minmax(44px,auto)}
+ .game-screen.game-reference .scoreboard-panel{grid-template-rows:44px auto}
+ .game-screen.game-reference .game-award-player{padding-block:4px}
+ .narrow-page .screen-heading p:last-child{font-size:13px}
+ .narrow-page .setup-actions{gap:9px}
+ .narrow-page .setup-era-options button{line-height:1.08;white-space:normal}
+}
