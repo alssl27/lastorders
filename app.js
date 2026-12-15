@@ -742,10 +742,58 @@
     }
   }
 
+  function neonJackpot() {
+    const target = app.querySelector('.answer-button.is-correct');
+    if (!target) return;
+    target.style.boxShadow = '0 0 8px #fff, 0 0 22px #26ffcf, 0 0 40px #008bff';
+    if (!target.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = target.getBoundingClientRect();
+    const layer = document.createElement('div');
+    layer.className = 'neon-jackpot';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none;';
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const colours = ['#20faff','#ff36cf','#ffde38','#9e67ff','#42ffad'];
+    const radius = Math.min(innerWidth, innerHeight);
+    function light(left, top, css) {
+      const el = document.createElement('i');
+      el.style.cssText = 'position:absolute;left:' + left + 'px;top:' + top + 'px;border-radius:99px;' + css;
+      layer.appendChild(el);
+      return el;
+    }
+    function burst(left, top, count, reach, delay) {
+      for (let i = 0; i < count; i++) {
+        const angle = (i + Math.random() * .55) * 360 / count;
+        const distance = reach * (.48 + Math.random() * .65);
+        const colour = colours[i % colours.length];
+        const size = i % 3 ? Math.min(66, reach * .15) : 6;
+        const ray = light(left, top, 'height:4px;width:' + size + 'px;color:' + colour +
+          ';background:linear-gradient(90deg,transparent,currentColor,white);box-shadow:0 0 6px currentColor,0 0 14px currentColor;');
+        const turn = 'translate(-50%,-50%) rotate(' + angle + 'deg) translateX(';
+        ray.animate([
+          {transform:turn + '8px) scale(.15)',opacity:0},
+          {transform:turn + distance * .48 + 'px)',opacity:1,offset:.25},
+          {transform:turn + distance + 'px) scale(.35)',opacity:0}
+        ], {duration:720 + Math.random()*360, delay:delay + i%4*24, fill:'both', easing:'ease-out'});
+      }
+    }
+    burst(x, y, 44, radius * .74, 0);
+    burst(innerWidth * .11, innerHeight * .24, 18, radius * .34, 175);
+    burst(innerWidth * .89, innerHeight * .24, 18, radius * .34, 265);
+    const ring = light(x, y, 'width:18vmin;height:18vmin;border:3px solid white;box-shadow:0 0 12px #00ffff,inset 0 0 18px #ff00aa;');
+    ring.animate([{transform:'translate(-50%,-50%) scale(.1)',opacity:1},
+      {transform:'translate(-50%,-50%) scale(4)',opacity:0}], {duration:730,easing:'ease-out',fill:'forwards'});
+    document.body.appendChild(layer);
+    window.setTimeout(() => layer.remove(), 1500);
+  }
+
   function celebrateCorrectAnswer() {
+    neonJackpot();
     if (muted) return;
 
     playCorrectBuzzer();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     var explosion = document.createElement("div");
     explosion.className = "money-explosion";
