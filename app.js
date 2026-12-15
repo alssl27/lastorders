@@ -1,6 +1,102 @@
 (async function runQuizApp() {
   "use strict";
 
+
+  // Keep analytics separate from quiz storage and never pass game state to Google.
+  const measurement = 'G-ZLM0E1S8SM';
+  const disableKey = 'ga-disable-' + measurement;
+  const consentKey = 'last-orders:analytics-v1';
+  let analyticsOn = false;
+  let tagLoaded = false;
+  let pageCounted = false;
+  let measuredGame = false;
+  const fromReel = new URLSearchParams(location.search).get('utm_source') === 'facebook';
+  // Discard click IDs and arbitrary query parameters before the tag can read them.
+  const cleanPath = location.pathname + (fromReel ?
+    '?utm_source=facebook&utm_medium=social&utm_campaign=christmas' : '');
+  if (location.pathname + location.search + location.hash !== cleanPath) {
+    try { history.replaceState(history.state, '', cleanPath); } catch {}
+  }
+  function tag() { window.dataLayer.push(arguments); }
+  function countQuizEvent(name) {
+    if (!analyticsOn) return;
+    tag('event', name, { send_to: measurement, quiz_source: fromReel ? 'facebook' : 'other' });
+  }
+  function changeAnalytics(enabled) {
+    analyticsOn = enabled;
+    window[disableKey] = !enabled;
+    if (!enabled) {
+      measuredGame = false;
+      if (tagLoaded) tag('consent', 'update', {analytics_storage:'denied'});
+      for (const key of ['_ga', '_ga_ZLM0E1S8SM']) {
+        document.cookie = key + '=; Max-Age=0; Path=/; SameSite=Lax';
+      }
+      return;
+    }
+    if (location.pathname + location.search + location.hash !== cleanPath) return;
+    if (!tagLoaded) {
+      tagLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      tag('consent', 'default', {ad_storage:'denied', ad_personalization:'denied',
+        ad_user_data:'denied', analytics_storage:'granted'});
+      tag('js', new Date());
+      const page = location.origin + cleanPath;
+      tag('config', measurement, {
+        page_location:page, page_referrer:'', send_page_view:false,
+        allow_google_signals:false, allow_ad_personalization_signals:false,
+        cookie_domain:'none', cookie_expires:2592000, cookie_update:false
+      });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
+      document.head.append(script);
+    } else tag('consent', 'update', {analytics_storage:'granted'});
+    if (!pageCounted) {
+      countQuizEvent('page_view');
+      if (fromReel) countQuizEvent('facebook_visit');
+      pageCounted = true;
+    }
+  }
+  function trackGameStart() {
+    measuredGame = analyticsOn;
+    countQuizEvent('game_start');
+    if (fromReel) countQuizEvent('facebook_game_start');
+  }
+  function analyticsChoice() {
+    try {
+      const choice = JSON.parse(localStorage.getItem(consentKey));
+      if (choice && choice.until > Date.now() && typeof choice.allow === 'boolean') return choice.allow;
+    } catch {}
+    return null;
+  }
+  function analyticsPrompt() {
+    if (document.getElementById('quiz-consent')) return;
+    const popup = document.createElement('dialog');
+    popup.id = 'quiz-consent';
+    popup.setAttribute('aria-labelledby','stats-title');
+    popup.setAttribute('aria-describedby','stats-info');
+    popup.style.cssText = 'position:fixed;inset:auto 0 12px;margin:0 auto;width:min(420px,94vw);max-height:90dvh;overflow:auto;border:1px solid #54eafb;background:#130c25;color:white;border-radius:18px;padding:18px;box-shadow:0 0 28px #080516;font:15px/1.4 system-ui;text-align:left';
+    popup.innerHTML = '<strong id="stats-title" style="font-size:19px">Help improve Last Orders?</strong>' +
+      '<p id="stats-info" style="margin:8px 0 14px">Allow Google Analytics cookies for 30 days to count visits, Facebook referrals and games started or finished? No player names, answers or scores. Play either way. Change your choice in Quiz Settings. <a style="color:#5ae9ff" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a></p>' +
+      '<div style="display:flex;gap:10px"><button type="button">No thanks</button><button type="button">Allow analytics</button></div>';
+    function choose(allow) {
+      try { localStorage.setItem(consentKey,JSON.stringify({allow,until:Date.now()+2592000000})); } catch {}
+      popup.close();
+      popup.remove();
+      changeAnalytics(allow);
+      const settings = document.getElementById('stats-settings');
+      if (settings) settings.textContent = analyticsLabel();
+    }
+    popup.querySelectorAll('button').forEach((button,index)=>{
+      button.style.cssText='flex:1;min-height:46px;border-radius:10px;background:#281843;color:white;border:1px solid #e99dff;cursor:pointer;font:bold 14px system-ui';
+      button.onclick = () => choose(index===1);
+    });
+    popup.oncancel = e => { e.preventDefault(); choose(false); };
+    document.body.append(popup);
+    popup.showModal();
+  }
+  function analyticsLabel() { return 'Analytics cookies: ' + (analyticsOn ? 'on' : 'off') + ' · Change'; }
+
   var TIMER_SECONDS = 20;
   var QUESTIONS_PER_ROUND = 50;
   var roundLength = QUESTIONS_PER_ROUND;
@@ -81,7 +177,7 @@
       '<p>Use nicknames, especially on a shared screen. Players can see the team names and scores. The public quiz calculates points and chooses questions in your browser. It does not send your answers, names or scores to a leaderboard server.</p>' +
       '<p><strong>Your choice</strong><br>By default, reloading ends the game and clears the current scores. If you enable Save scores, history &amp; settings, you consent to this browser keeping preferences, played question IDs and the latest scoreboard so you can come back to them. Unfinished games cannot be resumed.</p>' +
       '<p>Turn saving off to withdraw consent and delete saved items. Clear saved quiz data also removes older Last Orders data in this browser. You can still play without saving.</p>' +
-      '<p><strong>Hosting and sound</strong><br>GitHub Pages serves the public site and logs visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a> for its storage and transfer practices. This quiz adds no advertising or analytics. Optional adult reactions use a local English voice where available.</p>' +
+      '<p><strong>Hosting and sound</strong><br>GitHub Pages serves the public site and logs visitor IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a> for its storage and transfer practices. Optional Google Analytics cookies measure visits, Facebook referrals and game starts and finishes for this site. Google receives technical information such as your browser and network address. No advertising features are enabled. Your choice and analytics cookies last up to 30 days. Withdraw in Quiz Settings to stop collection and clear those cookies. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a>. Optional adult reactions use a local English voice where available.</p>' +
       '<p><strong>Your rights</strong><br>You can ask about access, correction, deletion, restriction, objection or portability where applicable. You can also <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">complain to the ICO</a>.</p><button type="button" class="secondary-button" id="forget">Clear saved quiz data</button></details>';
     dialog.querySelector('.neon-settings-actions').after(controls);
     controls.querySelectorAll('input').forEach(input => {
@@ -110,9 +206,18 @@
         try { store.setItem('last-orders-show', JSON.stringify(preferences)); } catch {}
       };
     });
+    const statsButton = document.createElement('button');
+    statsButton.id = 'stats-settings';
+    statsButton.type = 'button';
+    statsButton.className = 'secondary-button';
+    statsButton.textContent = analyticsLabel();
+    statsButton.onclick = analyticsPrompt;
+    controls.querySelector('details').before(statsButton);
     controls.querySelector('#forget').onclick = () => {
       if (!confirm('Clear settings, scores and question history on this device?')) return;
       try {
+        changeAnalytics(false);
+        localStorage.removeItem(consentKey);
         savedKeys.concat(rememberKey).forEach(k => localStorage.removeItem(k));
         location.reload();
       } catch { showToast('Browser storage is unavailable.'); }
@@ -482,6 +587,7 @@
     });
     state.streak = state.bestRun = 0;
     state.rounds = rounds;
+    trackGameStart();
     renderGame();
   }
 
@@ -1325,6 +1431,11 @@
       "final-results"
     );
 
+    if (measuredGame) {
+      measuredGame = false;
+      countQuizEvent('game_complete');
+      if (fromReel) countQuizEvent('facebook_game_complete');
+    }
     const encore = document.createElement('p');
     encore.className = 'best-run';
     encore.textContent = 'Best run · ' + (state.bestRun || 0) + ' correct in a row';
@@ -1348,6 +1459,7 @@
     });
     state.streak = state.bestRun = 0;
     state.rounds = rounds;
+    trackGameStart();
     state.roundIndex = 0;
     state.questionIndex = 0;
     state.turnIndex = 0;
@@ -1486,4 +1598,10 @@
 
   updateSoundToggle();
   renderWelcome();
+  const prior = analyticsChoice();
+  if (prior === true) changeAnalytics(true);
+  else if (prior === null && typeof HTMLDialogElement !== 'undefined') analyticsPrompt();
+  window.addEventListener('storage', event => {
+    if ((event.key === consentKey || event.key === null) && analyticsChoice() !== true) changeAnalytics(false);
+  });
 })();
