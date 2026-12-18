@@ -1534,7 +1534,7 @@
 
   function speakReaction(isCorrect) {
     if (!preferences.voice || !level()) return;
-    speakQuizLine(isCorrect ? "What a clever cunt!" : "Thick fuck!", isCorrect ? 1.08 : 0.95, isCorrect ? 1.28 : 1.04);
+    speakQuizLine(isCorrect ? "Clever cunt!" : "Thick fuck!", isCorrect ? 1.08 : 0.95, isCorrect ? 1.28 : 1.04);
   }
 
   function speakQuizLine(phrase, rate, pitch, interrupt = true) {
