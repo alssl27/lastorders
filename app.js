@@ -155,12 +155,15 @@
     }
   };
   var muted = readMutedPreference();
-  const preferences = { volume: 75, reduce: false, voice: false };
+  const preferences = { volume: 75, reduce: false, voice: true, voicePreferenceSet: false };
   try {
     const saved = JSON.parse(store.getItem('last-orders-show') || '{}');
     if (Number.isInteger(saved.volume)) preferences.volume = Math.max(0, Math.min(100, saved.volume));
     preferences.reduce = saved.reduce === true;
-    preferences.voice = saved.voice === true;
+    if (saved.voicePreferenceSet === true && typeof saved.voice === "boolean") {
+      preferences.voice = saved.voice;
+      preferences.voicePreferenceSet = true;
+    }
   } catch { /* Private browsing can disable storage. */ }
   document.documentElement.classList.toggle('still', preferences.reduce);
   function quietMotion() {
@@ -201,6 +204,7 @@
       else input.checked = preferences[input.id];
       input.oninput = () => {
         preferences[input.id] = input.type === 'range' ? input.valueAsNumber : input.checked;
+        if (input.id === 'voice') preferences.voicePreferenceSet = true;
         document.documentElement.classList.toggle('still', preferences.reduce);
         if (wrongAnswerAudio) wrongAnswerAudio.volume = level();
         try { store.setItem('last-orders-show', JSON.stringify(preferences)); } catch {}
